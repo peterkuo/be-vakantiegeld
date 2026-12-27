@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="BE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="be-vakantiegeld — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Belgian white-collar Double Holiday Pay (Dubbel Vakantiegeld) net estimator: 92% gross, 13.07% RSZ on 85%, Bijlage III exceptional withholding rate. 100% local and offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="be-vakantiegeld">
-  <meta property="og:description" content="be-vakantiegeld — a simple offline counter for phones, tablets and desktops.">
-  <title>be-vakantiegeld</title>
+  <meta property="og:title" content="BE Dubbel Vakantiegeld">
+  <meta property="og:description" content="Estimate Belgian white-collar net Double Holiday Pay (92% gross, 13.07% RSZ on 85%, Bijlage III withholding) offline.">
+  <title>BE Dubbel Vakantiegeld</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -25,28 +26,206 @@
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">be-vakantiegeld</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="app-header">
+      <div class="brand">
+        <strong id="appTitle" data-text="appTitle">BE Vakantiegeld</strong>
+        <span class="region-pill" dir="ltr">BE</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="1"/></svg>
+      <span data-text="lawReviewBanner"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Calculate</button>
+      <button id="tabBreakdown" type="button" role="tab" aria-selected="false" aria-controls="panelBreakdown" data-text="tabBreakdown">Breakdown &amp; Rates</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCalc" class="panel left-col is-active" aria-labelledby="tabCalc">
+        <div id="mobileHeroBar" class="card mobile-hero" aria-live="polite">
+          <div class="mobile-hero-top">
+            <span class="muted-label" data-text="heroTitle">Estimated net double holiday pay</span>
+            <span id="mobileHeroRatio" class="ratio-pill tabular" dir="ltr">0.0%</span>
+          </div>
+          <div class="mobile-hero-main">
+            <output id="mobileHeroNet" class="mobile-net tabular" dir="ltr">€ 0,00</output>
+            <button id="mobileSeeDetails" type="button" class="link-chip" data-text="seeDetails">Breakdown &amp; rates →</button>
+          </div>
+        </div>
+
+        <div class="card input-card">
+          <div class="field">
+            <div class="label-row">
+              <label for="salaryInput" class="field-label" data-text="salaryLabel">Gross monthly salary (EUR)</label>
+              <span id="taxYearPill" class="year-chip tabular" dir="ltr">2026</span>
+            </div>
+            <div class="euro-input-wrap">
+              <span class="currency-prefix" dir="ltr">€</span>
+              <input id="salaryInput" type="text" inputmode="decimal" size="1" autocomplete="off" value="3500" dir="ltr">
+            </div>
+            <div class="preset-row" role="group" aria-label="Quick salary examples">
+              <button type="button" class="preset-btn tabular" data-preset="250000">€ 2,500</button>
+              <button type="button" class="preset-btn tabular" data-preset="350000">€ 3,500</button>
+              <button type="button" class="preset-btn tabular" data-preset="450000">€ 4,500</button>
+              <button type="button" class="preset-btn tabular" data-preset="600000">€ 6,000</button>
+              <button type="button" class="preset-btn tabular" data-preset="800000">€ 8,000</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthsInput" class="field-label" data-text="monthsLabel">Months worked in holiday service year</label>
+            <div class="months-row">
+              <input id="monthsInput" type="number" inputmode="numeric" size="1" min="0" max="12" step="1" value="12" dir="ltr">
+              <span class="months-unit tabular" data-text="monthsUnit">/ 12 mo</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Months worked">
+              <button type="button" class="month-chip tabular" data-months="12">12/12</button>
+              <button type="button" class="month-chip tabular" data-months="9">9/12</button>
+              <button type="button" class="month-chip tabular" data-months="6">6/12</button>
+              <button type="button" class="month-chip tabular" data-months="3">3/12</button>
+            </div>
+          </div>
+
+          <details id="exceptionsDetails" class="exceptions-box">
+            <summary id="exceptionsSummary" data-text="exceptionsSummary">Exceptions: dependent children &amp; custom annual base (default: 0 children, 12× monthly)</summary>
+            <div class="exceptions-grid">
+              <label class="field">
+                <span class="field-label" data-text="childrenLabel">Dependent children</span>
+                <select id="childrenSelect">
+                  <option value="0" data-text="child0">0 children</option>
+                  <option value="1" data-text="child1">1 child</option>
+                  <option value="2" data-text="child2">2 children</option>
+                  <option value="3" data-text="child3">3 children</option>
+                  <option value="4" data-text="child4">4 children</option>
+                  <option value="5" data-text="child5">5+ children</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label" data-text="customAnnualLabel">Custom annual taxable salary (optional EUR)</span>
+                <input id="customAnnualInput" type="text" inputmode="decimal" size="1" autocomplete="off" dir="ltr" placeholder="Auto">
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div class="action-row">
+          <button id="copyBtn" type="button" class="btn-secondary">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copyBtn">Copy summary</span>
+          </button>
+          <button id="printBtn" type="button" class="btn-secondary">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+            <span data-text="printBtn">Print / A4 PDF</span>
+          </button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset sample</button>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+
+      <section id="panelBreakdown" class="panel right-col" aria-labelledby="tabBreakdown">
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-top">
+            <span class="muted-label" data-text="heroTitle">Estimated net double holiday pay</span>
+            <span id="heroBadge" class="status-badge tabular" dir="ltr">2026 · 12/12 · 92%</span>
+          </div>
+          <div class="hero-value-row">
+            <output id="heroNet" class="hero-net tabular" dir="ltr">€ 0,00</output>
+          </div>
+          <div id="heroSubGross" class="hero-sub tabular" dir="ltr"></div>
+          <div id="heroSubNet" class="hero-sub tabular" dir="ltr"></div>
+
+          <div class="ratio-bar" aria-hidden="true">
+            <div id="barNet" class="bar-seg seg-net"></div>
+            <div id="barRsz" class="bar-seg seg-rsz"></div>
+            <div id="barTax" class="bar-seg seg-tax"></div>
+          </div>
+          <div class="bar-legend">
+            <span><i class="dot seg-net"></i><span data-text="legendNet">Net payout</span></span>
+            <span><i class="dot seg-rsz"></i><span data-text="legendRsz">RSZ 13.07% (on 85%)</span></span>
+            <span><i class="dot seg-tax"></i><span data-text="legendTax">Withholding tax</span></span>
+          </div>
+
+          <div class="kpi-grid tabular">
+            <div class="kpi-cell">
+              <span data-text="kpiGross">Gross double</span>
+              <strong id="kpiGross" dir="ltr">€ 0,00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiRsz">RSZ (on 85%)</span>
+              <strong id="kpiRsz" dir="ltr">€ 0,00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiTaxable">Taxable base</span>
+              <strong id="kpiTaxable" dir="ltr">€ 0,00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiTax">Withholding</span>
+              <strong id="kpiTax" dir="ltr">€ 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card detail-card">
+          <h2 class="card-subtitle" data-text="waterfallTitle">Step-by-step calculation (white-collar)</h2>
+          <div class="table-wrap">
+            <table class="wf-table tabular">
+              <thead>
+                <tr>
+                  <th data-text="colStep">Component</th>
+                  <th data-text="colRule">Rule</th>
+                  <th class="num" data-text="colAmount">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="waterfallBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card tiers-card">
+          <div class="tiers-head">
+            <h2 class="card-subtitle" data-text="tiersTitle">Bijlage III exceptional withholding tiers (Vakantiegeld)</h2>
+            <span id="tiersRefLine" class="tiers-ref tabular" dir="ltr"></span>
+          </div>
+          <div id="tiersList" class="tiers-grid tabular"></div>
+        </div>
+
+        <p class="disclaimer breakdown-disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
-    <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+
+    <div class="dialog-top-actions">
+      <div class="lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <button id="shareBtn" type="button" class="btn-secondary" data-text="shareTool">Share tool</button>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="guideTitle">Belgium White-Collar Double Holiday Pay (2025–2026)</h3>
+      <p data-text="guideFormula"></p>
+      <p data-text="guideTax"></p>
+      <p data-text="guideNoteSingle"></p>
+      <p class="disclaimer" data-text="guideDisclaimer"></p>
+    </section>
+
+    <div class="danger-zone">
+      <button id="resetAllBtn" type="button" class="btn-ghost-danger" data-text="resetAllBtn">Reset all local data</button>
+    </div>
+
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -68,6 +247,7 @@
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
@@ -77,6 +257,10 @@
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
 </body>
 </html>

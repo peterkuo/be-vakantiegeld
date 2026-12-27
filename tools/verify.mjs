@@ -9,6 +9,7 @@ import { isAllowedPreviewFile } from './preview.mjs';
 import { validateDirectoryNames } from './directory-names.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
+const calc = createRequire(import.meta.url)('../calc.js');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 
 test('manual update instructions require a visible update control', () => {
@@ -19,17 +20,19 @@ test('manual update instructions require a visible update control', () => {
   assert.doesNotMatch(read('offline.html'), /data-text="(?:updates|browserUpdates|downloadHelp)"/);
 });
 
-test('18 languages, complete labels and primary language fallback', () => {
-  assert.equal(Object.keys(messages).length,18);
+test('(A) BE region-locked UI supports nl and en with safe fallback', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['en', 'nl']);
   for (const [lang, t] of Object.entries(messages)) {
-    assert.equal(detectLanguage([lang]),lang);
-    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
-    for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
+    assert.equal(detectLanguage([lang]), lang);
+    for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(), lang + ' ' + field);
+    for (const [, field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field], lang + ' missing ' + field);
   }
-  assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
-  assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
-  assert.equal(detectLanguage(['zh-Hans-HK']),'zh-CN');
-  assert.equal(detectLanguage([], 'fr-CA'),'fr');
+  assert.equal(detectLanguage(['nl-BE']), 'nl');
+  assert.equal(detectLanguage(['nl-NL']), 'nl');
+  assert.equal(detectLanguage(['fr-BE']), 'en');
+  assert.equal(detectLanguage(['fr-BE', 'nl-BE']), 'en');
+  assert.equal(detectLanguage(['zh-TW']), 'en');
+  assert.equal(detectLanguage([], 'nl-BE'), 'nl');
 });
 
 test('one portable file with same version and full license', () => {
@@ -107,9 +110,7 @@ test('Help distinguishes browser and installed updates from fixed offline files'
     assert.ok(t.updates.includes(t.checkUpdate) && t.downloadHelp.includes('HTML'));
     assert.ok(t.updates && t.browserUpdates && t.updates !== t.browserUpdates && t.fixedVersion.includes('HTML'));
   }
-  assert.equal(messages['zh-TW'].checkUpdate,'檢查更新並安裝');
   assert.match(page, /<dialog\b(?:(?!<\/dialog>)[\s\S])*id="update"/);
-  assert.match(messages['zh-TW'].fixedVersion, /即使連網也不會自動更新/);
 });
 
 test('a download keeps the blank HTML for the displayed release', async () => {
@@ -166,21 +167,20 @@ test('opening and worker replacement keep the installed release until a manual r
   assert.equal(installed,3);
 });
 
-test('only a click checks for updates and work in progress prevents a reload', async () => {
-  for (const busy of [false,true]) {
+test('only a click checks for updates and reloads only when dialog is open', async () => {
+  for (const dialogOpen of [true, false]) {
     let checks = 0, reloads = 0;
     const hint = {dataset:{text:"browserUpdates"}};
-    const elements = {update:{}, updateStatus:{dataset:{}}, language:{addEventListener(){}},
-      trash:{disabled:!busy}, undo:{disabled:true}};
+    const elements = {update:{}, updateStatus:{dataset:{}}, language:{addEventListener(){}}};
     const document = {documentElement:{lang:'en'}, visibilityState:'visible',
-      getElementById:id => elements[id], querySelector:q => q==='[data-text="browserUpdates"]' ? hint : q==='dialog' ? {open:true} : null};
+      getElementById:id => elements[id], querySelector:q => q==='[data-text="browserUpdates"]' ? hint : q==='dialog' ? {open:dialogOpen} : null};
     const active = {postMessage(message,[port]) {
       assert.equal(message,'check-and-update');
       checks++;
       port.postMessage(10);
     }};
     const navigator = {standalone:true,serviceWorker:{controller:active,register:async () => ({}), ready:Promise.resolve({active})}};
-    runInNewContext(read('site.js'), {document, navigator, messages, RELEASE:'v009', count:busy ? 1 : 0,
+    runInNewContext(read('site.js'), {document, navigator, messages, RELEASE:'v009',
       matchLanguage:() => null, URLSearchParams, MessageChannel, setTimeout, clearTimeout,
       location:{protocol:'https:', search:'', reload:() => reloads++}});
     assert.equal(hint.dataset.text,'updates');
@@ -188,7 +188,7 @@ test('only a click checks for updates and work in progress prevents a reload', a
     assert.equal(checks,0);
     await elements.update.onclick();
     assert.equal(checks,1);
-    assert.equal(reloads,busy ? 0 : 1);
+    assert.equal(reloads,dialogOpen ? 1 : 0);
     assert.equal(elements.updateStatus.textContent,messages.en.updated);
   }
 });
@@ -200,13 +200,78 @@ test('reserve extra space below the top inset', () => {
   assert.match(css, /--top-gap:\s*[1-9]\d*px/);
 });
 
-test('localized public directory names', t => {
+test('localized public directory names (all 18 languages)', () => {
   const names = JSON.parse(read('tools/directory-names.json'));
-  assert.deepEqual(Object.keys(names).sort(), Object.keys(messages).sort());
-  if (Object.values(names).every(name => name === '')) {
-    return t.skip('Starter only. Fill all 18 names in tools/directory-names.json before publishing.');
-  }
-  validateDirectoryNames(names);
+  assert.equal(Object.keys(names).length, 18);
+  validateDirectoryNames(names, 'be-vakantiegeld');
+});
+
+test('BE LAW_META, Date.UTC reviewDue, 92% (85%+7%), 13.07% RSZ on 85%, Bijlage III tiers & zero-cent conservation', () => {
+  assert.equal(calc.LAW_META.region, 'BE');
+  assert.equal(calc.LAW_META.taxYear, '2025-2026');
+  assert.match(calc.LAW_META.officialUrl, /^https:\/\//);
+  assert.equal(calc.isLawReviewDue(new Date(Date.UTC(2026, 11, 28))), false);
+  assert.equal(calc.isLawReviewDue(new Date(Date.UTC(2027, 0, 1))), false);
+  assert.equal(calc.isLawReviewDue(new Date(Date.UTC(2027, 0, 2))), true);
+
+  // Zero boundary
+  const zero = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 0, monthsWorked: 12 });
+  assert.equal(zero.grossDoubleCents, 0);
+  assert.equal(zero.rszCents, 0);
+  assert.equal(zero.withholdingTaxCents, 0);
+  assert.equal(zero.netPayoutCents, 0);
+
+  // Standard EUR 3,500 full year (12/12 months)
+  const std = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 350000, monthsWorked: 12, year: '2026', children: 0 });
+  assert.equal(std.grossDoubleCents, 322000);
+  assert.equal(std.part85Cents, 297500);
+  assert.equal(std.part7Cents, 24500);
+  assert.equal(std.part85Cents + std.part7Cents, std.grossDoubleCents);
+  assert.equal(std.rszCents, Math.round(297500 * 1307 / 10000)); // 38883 (13.07% on 85% ONLY)
+  assert.equal(std.taxableDoubleCents, std.grossDoubleCents - std.rszCents);
+  assert.equal(std.tier.rateBps, 4239); // annual taxable EUR 36,510.60 -> 42.39% tier
+  assert.equal(std.netPayoutCents + std.rszCents + std.withholdingTaxCents, std.grossDoubleCents);
+
+  // Pro-rata 6/12 months worked in N-1 (EUR 3,500 -> 46% double holiday pay)
+  const half = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 350000, monthsWorked: 6, year: '2026' });
+  assert.equal(half.grossDoubleCents, 161000);
+  assert.equal(half.part85Cents + half.part7Cents, half.grossDoubleCents);
+  assert.equal(half.netPayoutCents + half.rszCents + half.withholdingTaxCents, half.grossDoubleCents);
+  assert.equal(half.tier.rateBps, 4239); // tier still determined by normal annualized salary
+
+  // Low wage EUR 950/mo -> <= 10,675 EUR annual taxable -> 0.00% Bijlage III withholding
+  const low = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 95000, monthsWorked: 12, year: '2026' });
+  assert.equal(low.tier.rateBps, 0);
+  assert.equal(low.withholdingTaxCents, 0);
+  assert.equal(low.netPayoutCents + low.rszCents, low.grossDoubleCents);
+
+  // High wage EUR 8,000/mo -> > 59,900 EUR annual taxable -> 53.50% top tier
+  const high = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 800000, monthsWorked: 12, year: '2026' });
+  assert.equal(high.tier.rateBps, 5350);
+  assert.equal(high.netPayoutCents + high.rszCents + high.withholdingTaxCents, high.grossDoubleCents);
+
+  // Dependent children reduction (EUR 2,200/mo -> ~22,955 EUR annual taxable, 2 children -> 20% reduction)
+  const fam = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 220000, monthsWorked: 12, year: '2026', children: 2 });
+  assert.ok(fam.childReductionCents > 0);
+  assert.equal(fam.netPayoutCents + fam.rszCents + fam.withholdingTaxCents, fam.grossDoubleCents);
+
+  // Dependent children exemption threshold (EUR 1,400/mo -> ~14,604 EUR annual taxable, 1 child < 18,858 EUR)
+  const exemptFam = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 140000, monthsWorked: 12, year: '2026', children: 1 });
+  assert.ok(exemptFam.childExemptionCents > 0);
+  assert.equal(exemptFam.withholdingTaxCents, 0);
+  assert.equal(exemptFam.netPayoutCents + exemptFam.rszCents, exemptFam.grossDoubleCents);
+
+  // Custom annual taxable override
+  const custom = calc.evaluateDoubleHolidayPay({ monthlyGrossCents: 350000, monthsWorked: 12, customAnnualCents: 6500000 });
+  assert.equal(custom.tier.rateBps, 5350);
+  assert.equal(custom.netPayoutCents + custom.rszCents + custom.withholdingTaxCents, custom.grossDoubleCents);
+
+  // Euro parsing nl-BE and en-IE
+  assert.equal(calc.parseEuroToCents('3500', 'en'), 350000);
+  assert.equal(calc.parseEuroToCents('3,500', 'en'), 350000);
+  assert.equal(calc.parseEuroToCents('3,500', 'nl'), 350000);
+  assert.equal(calc.parseEuroToCents('3.500,50', 'nl'), 350050);
+  assert.equal(calc.parseEuroToCents('3,500.50', 'en'), 350050);
 });
 
 test('browser launches advance independently from installed windows, including offline retries',async()=>{
