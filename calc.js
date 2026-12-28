@@ -70,36 +70,16 @@ function clampSalaryCents(cents, fallback = 350000) {
   return Math.min(MAX_SALARY_CENTS, Math.max(0, Math.round(n)));
 }
 
-function parseEuroToCents(raw, lang = 'en') {
-  const cleaned = String(raw || '').replace(/[^\d.,]/g, '').trim();
-  if (!cleaned) return 0;
-  const lastComma = cleaned.lastIndexOf(',');
-  const lastDot = cleaned.lastIndexOf('.');
-  let normalized = cleaned;
-  if (lastComma !== -1 && lastDot !== -1) {
-    if (lastComma > lastDot) {
-      normalized = cleaned.replaceAll('.', '').replace(',', '.');
-    } else {
-      normalized = cleaned.replaceAll(',', '');
-    }
-  } else if (lastComma !== -1) {
-    const commaCount = cleaned.split(',').length - 1;
-    const afterComma = cleaned.slice(lastComma + 1);
-    if (commaCount > 1 || (afterComma.length === 3 && (lang === 'en' || /^\d{1,3},\d{3}$/.test(cleaned)))) {
-      normalized = cleaned.replaceAll(',', '');
-    } else {
-      normalized = cleaned.replace(',', '.');
-    }
-  } else if (lastDot !== -1) {
-    const dotCount = cleaned.split('.').length - 1;
-    const afterDot = cleaned.slice(lastDot + 1);
-    if (dotCount > 1 || afterDot.length === 3) {
-      normalized = cleaned.replaceAll('.', '');
-    }
-  }
-  const n = Number(normalized);
-  if (!Number.isFinite(n) || n < 0) return 0;
-  return clampSalaryCents(Math.round(n * 100), 0);
+function parseEuroToCents(raw) {
+  const text = String(raw ?? '').trim().replace(/[\u00a0\u202f]/g, ' ');
+  let value;
+  if (/^\d+(?:[.,]\d{1,2})?$/.test(text)) value = text.replace(',', '.');
+  else if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) value = text.replaceAll(',', '');
+  else if (/^[1-9]\d{0,2}(?:\.\d{3})+(?:,\d{1,2})?$/.test(text)) value = text.replaceAll('.', '').replace(',', '.');
+  else if (/^[1-9]\d{0,2}(?: \d{3})+(?:[.,]\d{1,2})?$/.test(text)) value = text.replaceAll(' ', '').replace(',', '.');
+  else return null;
+  const cents = Math.round(Number(value) * 100);
+  return cents <= MAX_SALARY_CENTS ? cents : null;
 }
 
 function normalizeConfig(input = {}) {

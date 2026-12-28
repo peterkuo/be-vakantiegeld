@@ -120,7 +120,22 @@ function syncFormControlsFromState() {
     : '';
 }
 
+function checkSalary() {
+  const input = el('salaryInput');
+  const cents = parseEuroToCents(input.value);
+  const annual = el('customAnnualInput');
+  const annualInvalid = annual.value.trim() !== '' && parseEuroToCents(annual.value) === null;
+  annual.setAttribute('aria-invalid', String(annualInvalid));
+  const invalid = cents === null || annualInvalid;
+  input.setAttribute('aria-invalid', String(cents === null));
+  el('salaryError').textContent = invalid ? (currentLang() === 'nl' ? 'Ongeldig bedrag' : 'Invalid amount') + ' (€ 0 – 1 000 000)' : '';
+  for (const id of ['printBtn', 'copyBtn', 'tabBreakdown']) el(id).disabled = invalid;
+  document.body.classList.toggle('invalid-salary', invalid);
+  return invalid ? null : cents;
+}
+
 function render() {
+  if (checkSalary() === null) return;
   const lang = currentLang();
   const t = messages[lang];
   const res = evaluateDoubleHolidayPay(state);
@@ -303,7 +318,8 @@ el('mobileSeeDetails').onclick = () => setActiveTab('breakdown');
 
 // Inputs
 el('salaryInput').oninput = () => {
-  const cents = parseEuroToCents(el('salaryInput').value, currentLang());
+  const cents = checkSalary();
+  if (cents === null) return;
   state = normalizeConfig({ ...state, monthlyGrossCents: cents });
   saveState();
   render();
@@ -350,6 +366,7 @@ el('childrenSelect').onchange = () => {
 el('customAnnualInput').oninput = () => {
   const raw = el('customAnnualInput').value.trim();
   const val = raw === '' ? null : parseEuroToCents(raw, currentLang());
+  if (raw !== '' && val === null) { checkSalary(); return; }
   state = normalizeConfig({ ...state, customAnnualCents: val });
   saveState();
   render();

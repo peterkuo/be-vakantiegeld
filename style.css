@@ -857,3 +857,5 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .card { border: 1px solid #bbb; background: #fff; break-inside: avoid; }
   .breakdown-disclaimer { display: block !important; margin-top: 8px; font-size: 0.78rem; color: #333; }
 }
+
+body.invalid-salary #mobileHeroBar, body.invalid-salary #panelBreakdown { display: none !important; }

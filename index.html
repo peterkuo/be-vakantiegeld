@@ -66,8 +66,9 @@
             </div>
             <div class="euro-input-wrap">
               <span class="currency-prefix" dir="ltr">€</span>
-              <input id="salaryInput" type="text" inputmode="decimal" size="1" autocomplete="off" value="3500" dir="ltr">
+              <input id="salaryInput" aria-describedby="salaryError" type="text" inputmode="decimal" size="1" autocomplete="off" value="3500" dir="ltr">
             </div>
+            <small role="alert" id="salaryError"></small>
             <div class="preset-row" role="group" aria-label="Quick salary examples">
               <button type="button" class="preset-btn tabular" data-preset="250000">€ 2,500</button>
               <button type="button" class="preset-btn tabular" data-preset="350000">€ 3,500</button>

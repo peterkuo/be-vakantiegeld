@@ -60,3 +60,7 @@
 - **正式網址**：https://peterkuo.github.io/be-vakantiegeld/
 - **發布版號**：v001
 - **公關佇列**：已透過 `publish-app.mjs be-vakantiegeld --sync --queue` 投遞至 `webApps` 待合批收錄。
+
+## v002
+
+月薪與選填年額共用整串金額驗證，錯誤輸入暫停估算，修正即恢復。

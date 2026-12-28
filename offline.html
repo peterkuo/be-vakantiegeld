@@ -871,6 +871,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .card { border: 1px solid #bbb; background: #fff; break-inside: avoid; }
   .breakdown-disclaimer { display: block !important; margin-top: 8px; font-size: 0.78rem; color: #333; }
 }
+
+body.invalid-salary #mobileHeroBar, body.invalid-salary #panelBreakdown { display: none !important; }
 </style>
 </head>
 <body>
@@ -915,8 +917,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
             </div>
             <div class="euro-input-wrap">
               <span class="currency-prefix" dir="ltr">€</span>
-              <input id="salaryInput" type="text" inputmode="decimal" size="1" autocomplete="off" value="3500" dir="ltr">
+              <input id="salaryInput" aria-describedby="salaryError" type="text" inputmode="decimal" size="1" autocomplete="off" value="3500" dir="ltr">
             </div>
+            <small role="alert" id="salaryError"></small>
             <div class="preset-row" role="group" aria-label="Quick salary examples">
               <button type="button" class="preset-btn tabular" data-preset="250000">€ 2,500</button>
               <button type="button" class="preset-btn tabular" data-preset="350000">€ 3,500</button>
@@ -1112,7 +1115,7 @@ SOFTWARE.</pre></details>
     <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1421,36 +1424,16 @@ function clampSalaryCents(cents, fallback = 350000) {
   return Math.min(MAX_SALARY_CENTS, Math.max(0, Math.round(n)));
 }
 
-function parseEuroToCents(raw, lang = 'en') {
-  const cleaned = String(raw || '').replace(/[^\d.,]/g, '').trim();
-  if (!cleaned) return 0;
-  const lastComma = cleaned.lastIndexOf(',');
-  const lastDot = cleaned.lastIndexOf('.');
-  let normalized = cleaned;
-  if (lastComma !== -1 && lastDot !== -1) {
-    if (lastComma > lastDot) {
-      normalized = cleaned.replaceAll('.', '').replace(',', '.');
-    } else {
-      normalized = cleaned.replaceAll(',', '');
-    }
-  } else if (lastComma !== -1) {
-    const commaCount = cleaned.split(',').length - 1;
-    const afterComma = cleaned.slice(lastComma + 1);
-    if (commaCount > 1 || (afterComma.length === 3 && (lang === 'en' || /^\d{1,3},\d{3}$/.test(cleaned)))) {
-      normalized = cleaned.replaceAll(',', '');
-    } else {
-      normalized = cleaned.replace(',', '.');
-    }
-  } else if (lastDot !== -1) {
-    const dotCount = cleaned.split('.').length - 1;
-    const afterDot = cleaned.slice(lastDot + 1);
-    if (dotCount > 1 || afterDot.length === 3) {
-      normalized = cleaned.replaceAll('.', '');
-    }
-  }
-  const n = Number(normalized);
-  if (!Number.isFinite(n) || n < 0) return 0;
-  return clampSalaryCents(Math.round(n * 100), 0);
+function parseEuroToCents(raw) {
+  const text = String(raw ?? '').trim().replace(/[\u00a0\u202f]/g, ' ');
+  let value;
+  if (/^\d+(?:[.,]\d{1,2})?$/.test(text)) value = text.replace(',', '.');
+  else if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) value = text.replaceAll(',', '');
+  else if (/^[1-9]\d{0,2}(?:\.\d{3})+(?:,\d{1,2})?$/.test(text)) value = text.replaceAll('.', '').replace(',', '.');
+  else if (/^[1-9]\d{0,2}(?: \d{3})+(?:[.,]\d{1,2})?$/.test(text)) value = text.replaceAll(' ', '').replace(',', '.');
+  else return null;
+  const cents = Math.round(Number(value) * 100);
+  return cents <= MAX_SALARY_CENTS ? cents : null;
 }
 
 function normalizeConfig(input = {}) {
@@ -1700,7 +1683,22 @@ function syncFormControlsFromState() {
     : '';
 }
 
+function checkSalary() {
+  const input = el('salaryInput');
+  const cents = parseEuroToCents(input.value);
+  const annual = el('customAnnualInput');
+  const annualInvalid = annual.value.trim() !== '' && parseEuroToCents(annual.value) === null;
+  annual.setAttribute('aria-invalid', String(annualInvalid));
+  const invalid = cents === null || annualInvalid;
+  input.setAttribute('aria-invalid', String(cents === null));
+  el('salaryError').textContent = invalid ? (currentLang() === 'nl' ? 'Ongeldig bedrag' : 'Invalid amount') + ' (€ 0 – 1 000 000)' : '';
+  for (const id of ['printBtn', 'copyBtn', 'tabBreakdown']) el(id).disabled = invalid;
+  document.body.classList.toggle('invalid-salary', invalid);
+  return invalid ? null : cents;
+}
+
 function render() {
+  if (checkSalary() === null) return;
   const lang = currentLang();
   const t = messages[lang];
   const res = evaluateDoubleHolidayPay(state);
@@ -1883,7 +1881,8 @@ el('mobileSeeDetails').onclick = () => setActiveTab('breakdown');
 
 // Inputs
 el('salaryInput').oninput = () => {
-  const cents = parseEuroToCents(el('salaryInput').value, currentLang());
+  const cents = checkSalary();
+  if (cents === null) return;
   state = normalizeConfig({ ...state, monthlyGrossCents: cents });
   saveState();
   render();
@@ -1930,6 +1929,7 @@ el('childrenSelect').onchange = () => {
 el('customAnnualInput').oninput = () => {
   const raw = el('customAnnualInput').value.trim();
   const val = raw === '' ? null : parseEuroToCents(raw, currentLang());
+  if (raw !== '' && val === null) { checkSalary(); return; }
   state = normalizeConfig({ ...state, customAnnualCents: val });
   saveState();
   render();
