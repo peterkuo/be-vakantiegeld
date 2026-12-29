@@ -859,3 +859,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 
 body.invalid-salary #mobileHeroBar, body.invalid-salary #panelBreakdown { display: none !important; }
+
+.preset-row { row-gap: 12px; }
+.preset-btn, .month-chip { min-width: 44px; }

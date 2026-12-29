@@ -1,0 +1,2089 @@
+<!doctype html>
+<html lang="en" data-region="BE">
+<head>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Belgian white-collar Double Holiday Pay (Dubbel Vakantiegeld) net estimator: 92% gross, 13.07% RSZ on 85%, Bijlage III exceptional withholding rate. 100% local and offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BE Dubbel Vakantiegeld">
+  <meta property="og:description" content="Estimate Belgian white-collar net Double Holiday Pay (92% gross, 13.07% RSZ on 85%, Bijlage III withholding) offline.">
+  <title>BE Dubbel Vakantiegeld</title>
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #efede4;
+  --ink: #243028;
+  --ink-muted: #556359;
+  --accent: #345747;
+  --accent-ink: #ffffff;
+  --rsz: #b07d3c;
+  --tax: #4f6d8a;
+  --warn: #8a5a19;
+  --warn-bg: #f9eedc;
+  --danger: #942b2b;
+  --ok-bg: #e7f0ea;
+  --line: #dad8cd;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 10px;
+  font: 100%/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(8px, 1.4svh, 14px); }
+}
+@media (max-width: 600px) {
+  :root { --top-gap: 10px; }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 12px; }
+}
+
+* { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 74rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.region-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.meta-ver {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.byline { opacity: 0.85; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.12s ease, background-color 0.12s ease;
+}
+
+button:active { filter: brightness(0.92); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+
+#help {
+  padding: 0 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ico {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.law-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid #e7cfa8;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.panel { display: none; min-width: 0; }
+.panel.is-active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+}
+
+.mobile-hero {
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-color: #c8d6cd;
+}
+.mobile-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.mobile-hero-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mobile-net {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.ratio-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--accent);
+}
+.link-chip {
+  position: relative;
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+
+@media (min-width: 960px) {
+  .tabs { display: none; }
+  .mobile-hero { display: none !important; }
+  .workspace {
+    grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-content: start;
+  }
+  .right-col {
+    position: sticky;
+    top: 10px;
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .breakdown-disclaimer { display: none; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label, .muted-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.year-chip {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--accent);
+}
+
+.switch-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.seg-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--surface-alt);
+  padding: 3px;
+  border-radius: 11px;
+}
+
+.seg-btn {
+  background: transparent;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seg-btn.is-selected {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px #00000014;
+}
+
+.euro-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 0 12px;
+  min-height: 48px;
+  min-width: 0;
+}
+.euro-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #34574724;
+}
+.currency-prefix {
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--ink-muted);
+}
+#salaryInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 0;
+  outline: none;
+}
+
+.months-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#monthsInput {
+  flex: 1 1 64px;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 6px 10px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.months-unit {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.preset-btn, .month-chip {
+  min-width: 0;
+  min-height: 34px;
+  padding: 3px 7px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  position: relative;
+}
+.preset-btn::after, .month-chip::after, .link-chip::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+.preset-btn.is-active, .month-chip.is-active {
+  background: var(--ok-bg);
+  color: var(--accent);
+  border-color: #aac0b3;
+}
+
+.exceptions-box {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.exceptions-box summary {
+  display: list-item;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  padding-block: 10px;
+  min-height: 44px;
+}
+.exceptions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.exceptions-grid select, .exceptions-grid input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 0.84rem;
+  padding: 8px 10px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.action-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn-ghost, .action-row .btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+}
+.btn-ghost-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid #e6c6c6;
+  font-weight: 600;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.hero-card { gap: 7px; }
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.status-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-net {
+  font-size: clamp(1.72rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.hero-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.ratio-bar {
+  display: flex;
+  height: 11px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  gap: 1px;
+}
+.bar-seg { height: 100%; transition: width 0.2s ease; }
+.seg-net { background: var(--accent); }
+.seg-rsz { background: var(--rsz); }
+.seg-tax { background: var(--tax); }
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+.bar-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.kpi-cell {
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 7px 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.kpi-cell span {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kpi-cell strong {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.wf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+}
+.wf-table th, .wf-table td {
+  padding: 2.5px 4px;
+  border-bottom: 1px solid var(--surface-alt);
+  text-align: left;
+}
+.wf-table th.num, .wf-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.wf-table td.rule-col {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.wf-table th {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.wf-table tr.is-total td {
+  font-weight: 700;
+  color: var(--accent);
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  padding-top: 7px;
+}
+.wf-table tr.is-sub td {
+  color: var(--ink-muted);
+}
+.wf-table tr.is-credit td.num {
+  color: var(--accent);
+}
+
+.tiers-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+.tiers-ref {
+  font-size: 0.77rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+@media (min-width: 960px) {
+  .tiers-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.tier-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid transparent;
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  min-width: 0;
+}
+.tier-pill > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tier-pill strong {
+  color: var(--ink);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.tier-pill.is-current {
+  background: var(--ok-bg);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.tier-pill.is-current strong {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .switch-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exceptions-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tiers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .action-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #resetBtn {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 360px) {
+  .tiers-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Help dialog & shared components */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d; }
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+dialog h2 { margin: 0; font-size: 1.12rem; }
+dialog h3 { margin: 1rem 0 0.25rem; font-size: 0.96rem; }
+dialog p { margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.5; }
+.dialog-top-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lang-row label { font-weight: 600; flex: 0 0 auto; font-size: 0.9rem; }
+.lang-row #language {
+  flex: 1 1 auto;
+  min-width: min(7.4rem, 100%);
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+#shareBtn {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.help-section { margin-top: 0.75rem; }
+.danger-zone { margin-top: 0.75rem; }
+.danger-zone button { width: 100%; }
+
+#offline {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  font-size: 0.88rem;
+}
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; width: 100%; margin-top: 0.75rem; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.9rem; line-height: 1.5; }
+.current-version { font-weight: 600; font-size: 0.9rem; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-muted); }
+#pastVersions a, #allVersions {
+  display: flex; align-items: center; justify-content: center;
+  font: inherit; color: inherit; background: var(--surface-alt);
+  text-decoration: none; padding: 8px 12px; border-radius: 12px;
+  min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; }
+#versions [hidden] { display: none; }
+
+#toast {
+  display: none;
+  position: fixed;
+  inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.9rem;
+  max-width: min(92vw, 26rem);
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  align-items: center;
+  gap: 10px;
+}
+#toast:popover-open, #toast.show { display: flex; opacity: 1; }
+.toast-undo {
+  min-height: 32px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; color: #000; padding: 0; display: block; }
+  main { width: 100%; max-width: none; }
+  .app-header #help, .tabs, #panelCalc, #toast, dialog { display: none !important; }
+  .workspace { display: block !important; }
+  #panelBreakdown { display: grid !important; gap: 12px; position: static; max-height: none; overflow: visible; }
+  .card { border: 1px solid #bbb; background: #fff; break-inside: avoid; }
+  .breakdown-disclaimer { display: block !important; margin-top: 8px; font-size: 0.78rem; color: #333; }
+}
+
+body.invalid-salary #mobileHeroBar, body.invalid-salary #panelBreakdown { display: none !important; }
+</style>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div class="brand">
+        <strong id="appTitle" data-text="appTitle">BE Vakantiegeld</strong>
+        <span class="region-pill" dir="ltr">BE</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
+    </header>
+
+    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="1"/></svg>
+      <span data-text="lawReviewBanner"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Calculate</button>
+      <button id="tabBreakdown" type="button" role="tab" aria-selected="false" aria-controls="panelBreakdown" data-text="tabBreakdown">Breakdown &amp; Rates</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCalc" class="panel left-col is-active" aria-labelledby="tabCalc">
+        <div id="mobileHeroBar" class="card mobile-hero" aria-live="polite">
+          <div class="mobile-hero-top">
+            <span class="muted-label" data-text="heroTitle">Estimated net double holiday pay</span>
+            <span id="mobileHeroRatio" class="ratio-pill tabular" dir="ltr">0.0%</span>
+          </div>
+          <div class="mobile-hero-main">
+            <output id="mobileHeroNet" class="mobile-net tabular" dir="ltr">€ 0,00</output>
+            <button id="mobileSeeDetails" type="button" class="link-chip" data-text="seeDetails">Breakdown &amp; rates →</button>
+          </div>
+        </div>
+
+        <div class="card input-card">
+          <div class="field">
+            <div class="label-row">
+              <label for="salaryInput" class="field-label" data-text="salaryLabel">Gross monthly salary (EUR)</label>
+              <span id="taxYearPill" class="year-chip tabular" dir="ltr">2026</span>
+            </div>
+            <div class="euro-input-wrap">
+              <span class="currency-prefix" dir="ltr">€</span>
+              <input id="salaryInput" aria-describedby="salaryError" type="text" inputmode="decimal" size="1" autocomplete="off" value="3500" dir="ltr">
+            </div>
+            <small role="alert" id="salaryError"></small>
+            <div class="preset-row" role="group" aria-label="Quick salary examples">
+              <button type="button" class="preset-btn tabular" data-preset="250000">€ 2,500</button>
+              <button type="button" class="preset-btn tabular" data-preset="350000">€ 3,500</button>
+              <button type="button" class="preset-btn tabular" data-preset="450000">€ 4,500</button>
+              <button type="button" class="preset-btn tabular" data-preset="600000">€ 6,000</button>
+              <button type="button" class="preset-btn tabular" data-preset="800000">€ 8,000</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="monthsInput" class="field-label" data-text="monthsLabel">Months worked in holiday service year</label>
+            <div class="months-row">
+              <input id="monthsInput" type="number" inputmode="numeric" size="1" min="0" max="12" step="1" value="12" dir="ltr">
+              <span class="months-unit tabular" data-text="monthsUnit">/ 12 mo</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Months worked">
+              <button type="button" class="month-chip tabular" data-months="12">12/12</button>
+              <button type="button" class="month-chip tabular" data-months="9">9/12</button>
+              <button type="button" class="month-chip tabular" data-months="6">6/12</button>
+              <button type="button" class="month-chip tabular" data-months="3">3/12</button>
+            </div>
+          </div>
+
+          <details id="exceptionsDetails" class="exceptions-box">
+            <summary id="exceptionsSummary" data-text="exceptionsSummary">Exceptions: dependent children &amp; custom annual base (default: 0 children, 12× monthly)</summary>
+            <div class="exceptions-grid">
+              <label class="field">
+                <span class="field-label" data-text="childrenLabel">Dependent children</span>
+                <select id="childrenSelect">
+                  <option value="0" data-text="child0">0 children</option>
+                  <option value="1" data-text="child1">1 child</option>
+                  <option value="2" data-text="child2">2 children</option>
+                  <option value="3" data-text="child3">3 children</option>
+                  <option value="4" data-text="child4">4 children</option>
+                  <option value="5" data-text="child5">5+ children</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label" data-text="customAnnualLabel">Custom annual taxable salary (optional EUR)</span>
+                <input id="customAnnualInput" type="text" inputmode="decimal" size="1" autocomplete="off" dir="ltr" placeholder="Auto">
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div class="action-row">
+          <button id="copyBtn" type="button" class="btn-secondary">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copyBtn">Copy summary</span>
+          </button>
+          <button id="printBtn" type="button" class="btn-secondary">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+            <span data-text="printBtn">Print / A4 PDF</span>
+          </button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset sample</button>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+
+      <section id="panelBreakdown" class="panel right-col" aria-labelledby="tabBreakdown">
+        <div class="card hero-card" aria-live="polite">
+          <div class="hero-top">
+            <span class="muted-label" data-text="heroTitle">Estimated net double holiday pay</span>
+            <span id="heroBadge" class="status-badge tabular" dir="ltr">2026 · 12/12 · 92%</span>
+          </div>
+          <div class="hero-value-row">
+            <output id="heroNet" class="hero-net tabular" dir="ltr">€ 0,00</output>
+          </div>
+          <div id="heroSubGross" class="hero-sub tabular" dir="ltr"></div>
+          <div id="heroSubNet" class="hero-sub tabular" dir="ltr"></div>
+
+          <div class="ratio-bar" aria-hidden="true">
+            <div id="barNet" class="bar-seg seg-net"></div>
+            <div id="barRsz" class="bar-seg seg-rsz"></div>
+            <div id="barTax" class="bar-seg seg-tax"></div>
+          </div>
+          <div class="bar-legend">
+            <span><i class="dot seg-net"></i><span data-text="legendNet">Net payout</span></span>
+            <span><i class="dot seg-rsz"></i><span data-text="legendRsz">RSZ 13.07% (on 85%)</span></span>
+            <span><i class="dot seg-tax"></i><span data-text="legendTax">Withholding tax</span></span>
+          </div>
+
+          <div class="kpi-grid tabular">
+            <div class="kpi-cell">
+              <span data-text="kpiGross">Gross double</span>
+              <strong id="kpiGross" dir="ltr">€ 0,00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiRsz">RSZ (on 85%)</span>
+              <strong id="kpiRsz" dir="ltr">€ 0,00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiTaxable">Taxable base</span>
+              <strong id="kpiTaxable" dir="ltr">€ 0,00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiTax">Withholding</span>
+              <strong id="kpiTax" dir="ltr">€ 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card detail-card">
+          <h2 class="card-subtitle" data-text="waterfallTitle">Step-by-step calculation (white-collar)</h2>
+          <div class="table-wrap">
+            <table class="wf-table tabular">
+              <thead>
+                <tr>
+                  <th data-text="colStep">Component</th>
+                  <th data-text="colRule">Rule</th>
+                  <th class="num" data-text="colAmount">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="waterfallBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card tiers-card">
+          <div class="tiers-head">
+            <h2 class="card-subtitle" data-text="tiersTitle">Bijlage III exceptional withholding tiers (Vakantiegeld)</h2>
+            <span id="tiersRefLine" class="tiers-ref tabular" dir="ltr"></span>
+          </div>
+          <div id="tiersList" class="tiers-grid tabular"></div>
+        </div>
+
+        <p class="disclaimer breakdown-disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="dialog-top-actions">
+      <div class="lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <button id="shareBtn" type="button" class="btn-secondary" data-text="shareTool">Share tool</button>
+    </div>
+
+    <section class="help-section">
+      <h3 data-text="guideTitle">Belgium White-Collar Double Holiday Pay (2025–2026)</h3>
+      <p data-text="guideFormula"></p>
+      <p data-text="guideTax"></p>
+      <p data-text="guideNoteSingle"></p>
+      <p class="disclaimer" data-text="guideDisclaimer"></p>
+    </section>
+
+    <div class="danger-zone">
+      <button id="resetAllBtn" type="button" class="btn-ghost-danger" data-text="resetAllBtn">Reset all local data</button>
+    </div>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=be-vakantiegeld&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v002';
+</script>
+<script>
+'use strict';
+
+// (A) Region-locked BE tool: full UI in Dutch (nl) and English (en); unsupported primary languages fall back to en.
+const messages = {
+  "nl": {
+    "name": "Nederlands",
+    "appTitle": "BE Vakantiegeld",
+    "language": "Taal",
+    "auto": "Automatisch",
+    "help": "Uitleg & Instellingen",
+    "close": "Sluiten",
+    "shareTool": "Tool delen",
+    "shareCopied": "Link en samenvatting gekopieerd.",
+    "shareFailed": "Kopiëren mislukt. Deel de URL handmatig.",
+    "shareSummary": "BE Dubbel Vakantiegeld Calculator (bedienden) — 92% bruto, 13,07% RSZ op 85%, Bijlage III bedrijfsvoorheffing. 100% lokaal.",
+    "lawReviewBanner": "De geprogrammeerde barema's (2025–2026) zijn aan herziening toe. Controleer de actuele cijfers bij FOD Financiën en RSZ; de calculator blijft bruikbaar.",
+    "tabCalc": "Berekenen",
+    "tabBreakdown": "Detail & Schalen",
+    "seeDetails": "Detail & schalen →",
+    "salaryLabel": "Bruto maandloon (EUR)",
+    "monthsLabel": "Gewerkte maanden vorig jaar (vakantiedienstjaar)",
+    "monthsUnit": "/ 12 mnd",
+    "exceptionsSummary": "Uitzonderingen: kinderen ten laste & aangepast jaarloon (standaard: 0 kinderen, 12× maandloon)",
+    "exceptionsActive": "Actieve uitzonderingen: {parts}",
+    "exceptionsCustomAnnual": "aangepast jaarloon {amt}",
+    "childrenLabel": "Kinderen ten laste",
+    "child0": "0 kinderen",
+    "child1": "1 kind",
+    "child2": "2 kinderen",
+    "child3": "3 kinderen",
+    "child4": "4 kinderen",
+    "child5": "5+ kinderen",
+    "customAnnualLabel": "Eigen belastbaar jaarloon (optioneel EUR)",
+    "customAnnualPlaceholder": "Auto: 12× normaal maandloon na RSZ",
+    "copyBtn": "Kopieer overzicht",
+    "copyDone": "Overzicht gekopieerd.",
+    "printBtn": "Afdrukken / A4 PDF",
+    "resetBtn": "Herstel voorbeeld",
+    "resetDone": "Standaardvoorbeeld hersteld.",
+    "resetAllBtn": "Alle lokale gegevens wissen",
+    "resetAllDone": "Alle lokale gegevens gewist.",
+    "undo": "Ongedaan maken",
+    "heroTitle": "Geschat netto dubbel vakantiegeld",
+    "heroSubGross": "Bruto dubbel (92% × {months}/12): {gross} · Schijf Bijlage III: {tier}%",
+    "heroSubNet": "Netto-aandeel op vakantiegeld: {ratio}% · Belastbare jaarbasis: {annualBase}",
+    "legendNet": "Netto uitbetaald",
+    "legendRsz": "RSZ 13,07% (op 85%)",
+    "legendTax": "Bedrijfsvoorheffing",
+    "kpiGross": "Bruto dubbel",
+    "kpiRsz": "RSZ (op 85%)",
+    "kpiTaxable": "Belastbaar",
+    "kpiTax": "Voorheffing",
+    "waterfallTitle": "Berekening stap voor stap (bediende)",
+    "colStep": "Onderdeel",
+    "colRule": "Regel",
+    "colAmount": "Bedrag",
+    "rowMonthlyBase": "Normaal bruto maandloon",
+    "rowPart85": "Hoofddeel dubbel vakantiegeld",
+    "rowPart7": "Aanvullend deel (RSZ-vrij)",
+    "rowGrossDouble": "Bruto dubbel vakantiegeld",
+    "rowRsz": "Bijzondere RSZ-inhouding",
+    "rowTaxableDouble": "Belastbaar dubbel vakantiegeld",
+    "rowChildExempt": "Vrijstelling kinderlast (Bijlage III)",
+    "rowRawTax": "Basis bedrijfsvoorheffing",
+    "rowChildRed": "Vermindering kinderlast",
+    "rowTax": "Ingehouden bedrijfsvoorheffing",
+    "rowNet": "Netto dubbel vakantiegeld (uitbetaald)",
+    "rule92": "92% × {months}/12",
+    "rule85": "85% × {months}/12",
+    "rule7": "7% × {months}/12 (0% RSZ)",
+    "ruleRsz": "−13,07% op deel 85%",
+    "ruleTier": "Tarief {rate}%",
+    "ruleTaxable": "Bruto − RSZ",
+    "tiersTitle": "Schalen bedrijfsvoorheffing vakantiegeld (Bijlage III)",
+    "tiersRefLine": "Uw belastbare jaarbasis: {annualBase} → Schijf {rate}%",
+    "tiersHeadroom": "({room} onder volgende schijf {nextRate}%)",
+    "tierUpTo": "≤ {to}",
+    "tierAbove": "> {from}",
+    "tierRange": "{from} – {to}",
+    "disclaimerShort": "Enkel ter indicatie op dit apparaat (geen officieel fiscaal of juridisch advies). Gebaseerd op Belgische regels 2025–2026 van FOD Financiën en RSZ (bedienden).",
+    "guideTitle": "Belgisch dubbel vakantiegeld voor bedienden (2025–2026)",
+    "guideFormula": "92%-opbouw & 13,07% RSZ: Een voltijdse bediende met 12/12 maanden in het vakantiedienstjaar ontvangt 92% van het bruto maandloon als dubbel vakantiegeld (85% hoofddeel + 7% aanvullend deel). De bijzondere persoonlijke RSZ van 13,07% wordt enkel op de 85% ingehouden; de 7% is RSZ-vrij.",
+    "guideTax": "Exceptionele bedrijfsvoorheffing (Bijlage III): Op vakantiegeld gelden geen maandbarema's, maar een vast percentage (0% tot 53,50%) bepaald door het normale belastbare jaarloon (12× maandloon na RSZ). Kinderen ten laste geven recht op extra vrijstelling of procentuele vermindering.",
+    "guideNoteSingle": "Enkel vakantiegeld is uw gewoon doorbetaalde maandloon tijdens vakantiedagen; deze calculator berekent het extra netto dubbel vakantiegeld. Werkgevers betalen geen gewone patronale RSZ op dubbel vakantiegeld.",
+    "guideDisclaimer": "Deze berekening dient uitsluitend als lokale schatting en vormt geen officieel fiscaal, sociaalrechtelijk of juridisch advies. Raadpleeg FOD Financiën, RSZ of uw sociaal secretariaat voor uw definitieve loonbrief.",
+    "pastTitle": "Versiegeschiedenis",
+    "pastCurrent": "Huidige versie",
+    "pastHint": "Open een vaste versie in een nieuw tabblad met aparte instellingen of download het HTML-bestand.",
+    "openPast": "Openen",
+    "savePast": "Downloaden",
+    "pastAll": "Alle versies tonen",
+    "pastLoading": "Laden…",
+    "pastEmpty": "Geen eerdere versies beschikbaar.",
+    "pastUnavailable": "Maak verbinding met internet en heropen de versiegeschiedenis om opnieuw te proberen.",
+    "installApple": "Tik in Safari op Deel → Zet op beginscherm → Voeg toe.",
+    "installAndroid": "Open in Chrome het menu ⋮ en kies App installeren of Toevoegen aan startscherm.",
+    "download": "Offline HTML downloaden",
+    "browserUpdates": "Uw browser controleert bij het openen automatisch op updates.",
+    "updates": "Kies ‘Controleren op updates en installeren’ om deze geïnstalleerde app bij te werken.",
+    "downloadHelp": "Bewaar deze versie als zelfstandig offline HTML-bestand.",
+    "fixedVersion": "Dit offline HTML-bestand werkt zichzelf nooit bij. Download een nieuwe versie voor updates.",
+    "author": "TaiOne klinkt als Taiwan. Hopelijk maakt deze tool uw werkdag in België een stukje eenvoudiger.",
+    "feedback": "Probleem melden / suggestie / wens",
+    "moreApps": "Meer apps van TaiOne ↗",
+    "moreAppsAria": "Meer apps van TaiOne (opent in nieuw tabblad)",
+    "checkUpdate": "Controleren op updates en installeren",
+    "checking": "Controleren…",
+    "latest": "U gebruikt de nieuwste versie.",
+    "updated": "Update gedownload. Wordt bij het volgende openen toegepast.",
+    "updateFailed": "Update mislukt. Probeer opnieuw wanneer u online bent."
+  },
+  "en": {
+    "name": "English",
+    "appTitle": "BE Vakantiegeld",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Settings",
+    "close": "Close",
+    "shareTool": "Share tool",
+    "shareCopied": "Link and summary copied.",
+    "shareFailed": "Unable to copy. Please share the URL manually.",
+    "shareSummary": "BE Double Holiday Pay Estimator (white-collar) — 92% gross, 13.07% RSZ on 85%, Bijlage III withholding rate. 100% local & offline.",
+    "lawReviewBanner": "The configured Belgian rates (2025–2026) are past their annual review date. Please verify the latest FOD Financiën & RSZ tables; calculations remain open.",
+    "tabCalc": "Calculate",
+    "tabBreakdown": "Breakdown & Rates",
+    "seeDetails": "Breakdown & rates →",
+    "salaryLabel": "Gross monthly salary (EUR)",
+    "monthsLabel": "Months worked in holiday service year",
+    "monthsUnit": "/ 12 mo",
+    "exceptionsSummary": "Exceptions: dependent children & custom annual base (default: 0 children, 12× monthly)",
+    "exceptionsActive": "Active exceptions: {parts}",
+    "exceptionsCustomAnnual": "custom annual {amt}",
+    "childrenLabel": "Dependent children",
+    "child0": "0 children",
+    "child1": "1 child",
+    "child2": "2 children",
+    "child3": "3 children",
+    "child4": "4 children",
+    "child5": "5+ children",
+    "customAnnualLabel": "Custom annual taxable salary (optional EUR)",
+    "customAnnualPlaceholder": "Auto: 12× monthly gross after RSZ",
+    "copyBtn": "Copy summary",
+    "copyDone": "Summary copied.",
+    "printBtn": "Print / A4 PDF",
+    "resetBtn": "Reset sample",
+    "resetDone": "Sample restored.",
+    "resetAllBtn": "Reset all local data",
+    "resetAllDone": "All local preferences cleared.",
+    "undo": "Undo",
+    "heroTitle": "Estimated net double holiday pay",
+    "heroSubGross": "Gross double (92% × {months}/12): {gross} · Bijlage III tier: {tier}%",
+    "heroSubNet": "Net take-home: {ratio}% of holiday gross · Annual taxable base: {annualBase}",
+    "legendNet": "Net payout",
+    "legendRsz": "RSZ 13.07% (on 85%)",
+    "legendTax": "Withholding tax",
+    "kpiGross": "Gross double",
+    "kpiRsz": "RSZ (on 85%)",
+    "kpiTaxable": "Taxable base",
+    "kpiTax": "Withholding",
+    "waterfallTitle": "Step-by-step calculation (white-collar)",
+    "colStep": "Component",
+    "colRule": "Rule",
+    "colAmount": "Amount",
+    "rowMonthlyBase": "Regular gross monthly salary",
+    "rowPart85": "Main double holiday pay",
+    "rowPart7": "Supplementary part (RSZ-exempt)",
+    "rowGrossDouble": "Gross double holiday pay",
+    "rowRsz": "Special employee RSZ",
+    "rowTaxableDouble": "Taxable double holiday pay",
+    "rowChildExempt": "Dependent child exemption (Bijlage III)",
+    "rowRawTax": "Base exceptional withholding",
+    "rowChildRed": "Dependent child reduction",
+    "rowTax": "Exceptional withholding tax",
+    "rowNet": "Net double holiday pay payout",
+    "rule92": "92% × {months}/12",
+    "rule85": "85% × {months}/12",
+    "rule7": "7% × {months}/12 (0% RSZ)",
+    "ruleRsz": "−13.07% on 85% part",
+    "ruleTier": "Rate {rate}%",
+    "ruleTaxable": "Gross − RSZ",
+    "tiersTitle": "Bijlage III exceptional withholding tiers (Vakantiegeld)",
+    "tiersRefLine": "Annual taxable base: {annualBase} → Tier {rate}%",
+    "tiersHeadroom": "({room} below next tier {nextRate}%)",
+    "tierUpTo": "≤ {to}",
+    "tierAbove": "> {from}",
+    "tierRange": "{from} – {to}",
+    "disclaimerShort": "For local estimation only (not official tax or legal advice). Based on 2025–2026 Belgian FOD Financiën & RSZ rules for white-collar employees.",
+    "guideTitle": "Belgium White-Collar Double Holiday Pay (2025–2026)",
+    "guideFormula": "92% Entitlement & 13.07% RSZ: A full-year white-collar employee (12/12 months in the prior holiday service year) receives 92% of current gross monthly salary as Double Holiday Pay (85% main part + 7% supplementary part). The 13.07% employee RSZ deduction applies ONLY to the 85% part; the 7% part is RSZ-exempt.",
+    "guideTax": "Exceptional Withholding (Bijlage III): Holiday pay is taxed at a flat exceptional rate (0% to 53.50%) determined by your annualized normal taxable salary (12× monthly gross minus 13.07% RSZ). Dependent children can unlock exemptions and percentage reductions.",
+    "guideNoteSingle": "Single holiday pay is simply your continued regular salary during vacation days; this tool estimates the extra net Double Holiday Pay payout. Employers owe no ordinary employer RSZ on double holiday pay.",
+    "guideDisclaimer": "This calculation is provided solely for offline estimation and does not constitute official tax, social security, or legal advice. Always confirm final figures with FOD Financiën, RSZ, or your Belgian payroll secretariat.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Belgium White-Collar Double Holiday Pay Engine (Dubbel Vakantiegeld Bedienden)
+// Sources: KB 30/03/1967 (RSZ 13.07% on 85%), KB/WIB 92 Bijlage III (FOD Financiën 2025-2026)
+// All monetary values are computed in integer eurocents for exact conservation.
+
+const LAW_META = Object.freeze({
+  region: 'BE',
+  taxYear: '2025-2026',
+  effectiveFrom: '2025-01-01',
+  reviewDue: '2027-01-01',
+  authority: 'FOD Financiën / RSZ (ONSS)',
+  officialUrl: 'https://financien.belgium.be/nl/ondernemingen/personeel_en_loon/bedrijfsvoorheffing/baremas'
+});
+
+const RSZ_RATE_BPS = 1307;        // 13.07% employee RSZ on 85% portion
+const DOUBLE_PCT = 92;            // 92% of gross monthly salary (85% + 7%)
+const RSZ_BASE_PCT = 85;          // 85% subject to 13.07% special RSZ
+const EXEMPT_PCT = 7;             // 7% exempt from RSZ
+const MAX_SALARY_CENTS = 100_000_000; // EUR 1,000,000 cap
+
+// Bijlage III exceptional withholding brackets for Vakantiegeld (annual taxable gross salary)
+const BIJLAGE_III_TIERS = Object.freeze([
+  Object.freeze({ id: 't00', fromCents: 0,       upToCents: 1067500, rateBps: 0 }),
+  Object.freeze({ id: 't19', fromCents: 1067500, upToCents: 1366000, rateBps: 1917 }),
+  Object.freeze({ id: 't21', fromCents: 1366000, upToCents: 1737500, rateBps: 2120 }),
+  Object.freeze({ id: 't26', fromCents: 1737500, upToCents: 2084000, rateBps: 2625 }),
+  Object.freeze({ id: 't31', fromCents: 2084000, upToCents: 2358000, rateBps: 3130 }),
+  Object.freeze({ id: 't34', fromCents: 2358000, upToCents: 2634000, rateBps: 3433 }),
+  Object.freeze({ id: 't36', fromCents: 2634000, upToCents: 3183000, rateBps: 3634 }),
+  Object.freeze({ id: 't39', fromCents: 3183000, upToCents: 3464000, rateBps: 3937 }),
+  Object.freeze({ id: 't42', fromCents: 3464000, upToCents: 4586000, rateBps: 4239 }),
+  Object.freeze({ id: 't47', fromCents: 4586000, upToCents: 5990000, rateBps: 4744 }),
+  Object.freeze({ id: 't53', fromCents: 5990000, upToCents: Infinity, rateBps: 5350 })
+]);
+
+// Dependent children exemption thresholds (Vrijstelling wegens kinderlast, Bijlage III 2026)
+const CHILD_EXEMPTION_CENTS = Object.freeze([0, 1885800, 2247000, 2896000, 3620000, 4344000]);
+
+// Dependent children percentage reductions on withholding tax (Vermindering kinderlast)
+const CHILD_REDUCTION_RULES = Object.freeze([
+  Object.freeze({ reductionBps: 0,    maxAnnualCents: 0 }),
+  Object.freeze({ reductionBps: 750,  maxAnnualCents: 2894000 }), // 1 child: 7.5%
+  Object.freeze({ reductionBps: 2000, maxAnnualCents: 2894000 }), // 2 children: 20.0%
+  Object.freeze({ reductionBps: 3500, maxAnnualCents: 3183500 }), // 3 children: 35.0%
+  Object.freeze({ reductionBps: 5500, maxAnnualCents: 3762500 }), // 4 children: 55.0%
+  Object.freeze({ reductionBps: 7500, maxAnnualCents: 4052000 })  // 5+ children: 75.0%
+]);
+
+function parseUtcDate(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || '').trim());
+  if (!m) return null;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function isLawReviewDue(nowDate = new Date()) {
+  const dueMs = parseUtcDate(LAW_META.reviewDue);
+  if (dueMs === null) return false;
+  const currentUtcMs = Date.UTC(
+    nowDate.getUTCFullYear(),
+    nowDate.getUTCMonth(),
+    nowDate.getUTCDate()
+  );
+  return currentUtcMs > dueMs;
+}
+
+function clampSalaryCents(cents, fallback = 350000) {
+  const n = Number(cents);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_SALARY_CENTS, Math.max(0, Math.round(n)));
+}
+
+function parseEuroToCents(raw) {
+  const text = String(raw ?? '').trim().replace(/[\u00a0\u202f]/g, ' ');
+  let value;
+  if (/^\d+(?:[.,]\d{1,2})?$/.test(text)) value = text.replace(',', '.');
+  else if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) value = text.replaceAll(',', '');
+  else if (/^[1-9]\d{0,2}(?:\.\d{3})+(?:,\d{1,2})?$/.test(text)) value = text.replaceAll('.', '').replace(',', '.');
+  else if (/^[1-9]\d{0,2}(?: \d{3})+(?:[.,]\d{1,2})?$/.test(text)) value = text.replaceAll(' ', '').replace(',', '.');
+  else return null;
+  const cents = Math.round(Number(value) * 100);
+  return cents <= MAX_SALARY_CENTS ? cents : null;
+}
+
+function normalizeConfig(input = {}) {
+  const year = '2026';
+  const monthlyGrossCents = clampSalaryCents(input.monthlyGrossCents, 350000);
+  const mRaw = Number(input.monthsWorked);
+  const monthsWorked = Number.isFinite(mRaw) ? Math.min(12, Math.max(0, Math.round(mRaw))) : 12;
+  const cRaw = Number(input.children);
+  const children = Number.isInteger(cRaw) ? Math.min(5, Math.max(0, cRaw)) : 0;
+  const customAnnualCents = input.customAnnualCents === null || input.customAnnualCents === undefined || input.customAnnualCents === ''
+    ? null
+    : clampSalaryCents(input.customAnnualCents, 0);
+  return { year, monthlyGrossCents, monthsWorked, children, customAnnualCents };
+}
+
+function findWithholdingTier(annualTaxableBaseCents) {
+  for (let i = 0; i < BIJLAGE_III_TIERS.length; i++) {
+    const tier = BIJLAGE_III_TIERS[i];
+    if (annualTaxableBaseCents <= tier.upToCents) {
+      return { index: i, ...tier };
+    }
+  }
+  const last = BIJLAGE_III_TIERS[BIJLAGE_III_TIERS.length - 1];
+  return { index: BIJLAGE_III_TIERS.length - 1, ...last };
+}
+
+function evaluateDoubleHolidayPay(input = {}) {
+  const cfg = normalizeConfig(input);
+
+  // 1. Gross double holiday pay: 92% of monthly gross salary, prorated by monthsWorked / 12
+  const grossDoubleCents = Math.round((cfg.monthlyGrossCents * DOUBLE_PCT * cfg.monthsWorked) / 1200);
+
+  // 2. Exact split into 85% (RSZ-subject) and 7% (RSZ-exempt) with zero-cent conservation
+  const part85Cents = Math.round((grossDoubleCents * RSZ_BASE_PCT) / DOUBLE_PCT);
+  const part7Cents = grossDoubleCents - part85Cents;
+
+  // 3. Special employee RSZ: 13.07% on the 85% portion only (0% on 7%)
+  const rszCents = Math.round((part85Cents * RSZ_RATE_BPS) / 10000);
+  const taxableDoubleCents = grossDoubleCents - rszCents;
+
+  // 4. Annual taxable normal remuneration reference for Bijlage III tier lookup
+  const monthlyRegularRszCents = Math.round((cfg.monthlyGrossCents * RSZ_RATE_BPS) / 10000);
+  const autoAnnualTaxableBaseCents = 12 * Math.max(0, cfg.monthlyGrossCents - monthlyRegularRszCents);
+  const annualTaxableBaseCents = cfg.customAnnualCents !== null
+    ? cfg.customAnnualCents
+    : autoAnnualTaxableBaseCents;
+
+  const tier = findWithholdingTier(annualTaxableBaseCents);
+
+  // 5. Dependent children exemption & percentage reduction (Bijlage III)
+  let childExemptionCents = 0;
+  let childReductionCents = 0;
+  if (cfg.children > 0 && taxableDoubleCents > 0) {
+    const exemptThreshold = CHILD_EXEMPTION_CENTS[cfg.children] || 0;
+    if (annualTaxableBaseCents < exemptThreshold) {
+      childExemptionCents = Math.min(taxableDoubleCents, exemptThreshold - annualTaxableBaseCents);
+    }
+  }
+
+  const taxableAfterChildExemptCents = Math.max(0, taxableDoubleCents - childExemptionCents);
+  const rawWithholdingCents = Math.round((taxableAfterChildExemptCents * tier.rateBps) / 10000);
+
+  if (cfg.children > 0 && rawWithholdingCents > 0) {
+    const rule = CHILD_REDUCTION_RULES[cfg.children] || CHILD_REDUCTION_RULES[0];
+    if (annualTaxableBaseCents <= rule.maxAnnualCents) {
+      childReductionCents = Math.round((rawWithholdingCents * rule.reductionBps) / 10000);
+    }
+  }
+
+  const withholdingTaxCents = Math.max(0, rawWithholdingCents - childReductionCents);
+  const netPayoutCents = taxableDoubleCents - withholdingTaxCents;
+
+  // Ratios relative to gross double holiday pay
+  const netRatioPct = grossDoubleCents > 0 ? (netPayoutCents / grossDoubleCents) * 100 : 0;
+  const effectiveWithholdingPct = taxableDoubleCents > 0 ? (withholdingTaxCents / taxableDoubleCents) * 100 : 0;
+  const totalDeductionsCents = rszCents + withholdingTaxCents;
+
+  // Next tier headroom info
+  const nextTier = tier.index < BIJLAGE_III_TIERS.length - 1
+    ? BIJLAGE_III_TIERS[tier.index + 1]
+    : null;
+  const headroomToNextTierCents = nextTier ? Math.max(0, tier.upToCents - annualTaxableBaseCents) : null;
+
+  return {
+    config: cfg,
+    grossDoubleCents,
+    part85Cents,
+    part7Cents,
+    rszCents,
+    taxableDoubleCents,
+    autoAnnualTaxableBaseCents,
+    annualTaxableBaseCents,
+    tier,
+    nextTier,
+    headroomToNextTierCents,
+    childExemptionCents,
+    taxableAfterChildExemptCents,
+    rawWithholdingCents,
+    childReductionCents,
+    withholdingTaxCents,
+    totalDeductionsCents,
+    netPayoutCents,
+    netRatioPct,
+    effectiveWithholdingPct
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    LAW_META,
+    RSZ_RATE_BPS,
+    DOUBLE_PCT,
+    RSZ_BASE_PCT,
+    EXEMPT_PCT,
+    BIJLAGE_III_TIERS,
+    CHILD_EXEMPTION_CENTS,
+    CHILD_REDUCTION_RULES,
+    isLawReviewDue,
+    clampSalaryCents,
+    parseEuroToCents,
+    normalizeConfig,
+    findWithholdingTier,
+    evaluateDoubleHolidayPay
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'be-vakantiegeld.language';
+const stateKey = 'be-vakantiegeld.state.v1';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const toastUndo = el('toastUndo');
+
+const DEFAULT_STATE = Object.freeze({
+  schemaVersion: 1,
+  year: '2026',
+  monthlyGrossCents: 350000,
+  monthsWorked: 12,
+  children: 0,
+  customAnnualCents: null
+});
+
+let state = loadState();
+let undoSnapshot = null;
+let undoType = '';
+let toastTimer = 0;
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? (options.canUndo ? 4500 : 1800);
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (toastUndo) toastUndo.hidden = !options.canUndo;
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    if (toastUndo) toastUndo.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('archive:be-vakantiegeld:v002:' + stateKey);
+    if (!raw) return normalizeConfig(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_STATE);
+    return normalizeConfig(parsed);
+  } catch {
+    return normalizeConfig(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:be-vakantiegeld:v002:' + stateKey, JSON.stringify({ ...state, schemaVersion: 1 }));
+  } catch {}
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:be-vakantiegeld:v002:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function formatEur(cents, lang) {
+  const locale = lang === 'nl' ? 'nl-BE' : 'en-IE';
+  const sign = cents < 0 ? '−' : '';
+  const abs = Math.abs(cents) / 100;
+  return sign + '€ ' + abs.toLocaleString(locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function formatEurCompact(cents, lang) {
+  const locale = lang === 'nl' ? 'nl-BE' : 'en-IE';
+  const abs = Math.abs(cents) / 100;
+  return '€ ' + abs.toLocaleString(locale, {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  });
+}
+
+function formatInputEur(cents, lang) {
+  const val = cents / 100;
+  if (lang === 'nl') {
+    return Number.isInteger(val) ? String(val) : val.toFixed(2).replace('.', ',');
+  }
+  return Number.isInteger(val) ? String(val) : val.toFixed(2);
+}
+
+function fmtTemplate(str, vars) {
+  let out = String(str || '');
+  for (const [k, v] of Object.entries(vars)) out = out.replaceAll('{' + k + '}', String(v));
+  return out;
+}
+
+function updateLawBanner() {
+  const banner = el('lawReviewBanner');
+  if (!banner) return;
+  banner.hidden = !isLawReviewDue(new Date());
+}
+
+function syncFormControlsFromState() {
+  const lang = currentLang();
+  el('salaryInput').value = formatInputEur(state.monthlyGrossCents, lang);
+  el('monthsInput').value = String(state.monthsWorked);
+  el('childrenSelect').value = String(state.children);
+  el('customAnnualInput').value = state.customAnnualCents !== null
+    ? formatInputEur(state.customAnnualCents, lang)
+    : '';
+}
+
+function checkSalary() {
+  const input = el('salaryInput');
+  const cents = parseEuroToCents(input.value);
+  const annual = el('customAnnualInput');
+  const annualInvalid = annual.value.trim() !== '' && parseEuroToCents(annual.value) === null;
+  annual.setAttribute('aria-invalid', String(annualInvalid));
+  const invalid = cents === null || annualInvalid;
+  input.setAttribute('aria-invalid', String(cents === null));
+  el('salaryError').textContent = invalid ? (currentLang() === 'nl' ? 'Ongeldig bedrag' : 'Invalid amount') + ' (€ 0 – 1 000 000)' : '';
+  for (const id of ['printBtn', 'copyBtn', 'tabBreakdown']) el(id).disabled = invalid;
+  document.body.classList.toggle('invalid-salary', invalid);
+  return invalid ? null : cents;
+}
+
+function render() {
+  if (checkSalary() === null) return;
+  const lang = currentLang();
+  const t = messages[lang];
+  const res = evaluateDoubleHolidayPay(state);
+
+  el('taxYearPill').textContent = state.year;
+
+  for (const btn of document.querySelectorAll('.preset-btn')) {
+    const pCents = Number(btn.dataset.preset);
+    btn.textContent = formatEurCompact(pCents, lang);
+    btn.classList.toggle('is-active', state.monthlyGrossCents === pCents);
+  }
+  for (const btn of document.querySelectorAll('.month-chip')) {
+    const mVal = Number(btn.dataset.months);
+    btn.classList.toggle('is-active', state.monthsWorked === mVal);
+  }
+
+  const netText = formatEur(res.netPayoutCents, lang);
+  const ratioStr = res.netRatioPct.toFixed(1);
+  const tierRateStr = (res.tier.rateBps / 100).toFixed(2);
+  const pctApplied = ((DOUBLE_PCT * state.monthsWorked) / 12).toFixed(state.monthsWorked === 12 ? 0 : 1);
+
+  el('heroNet').textContent = netText;
+  el('mobileHeroNet').textContent = netText;
+  el('mobileHeroRatio').textContent = `${ratioStr}%`;
+  el('heroBadge').textContent = `${state.year} · ${state.monthsWorked}/12 · ${pctApplied}%`;
+
+  el('heroSubGross').textContent = fmtTemplate(t.heroSubGross, {
+    months: state.monthsWorked,
+    gross: formatEur(res.grossDoubleCents, lang),
+    tier: tierRateStr
+  });
+  el('heroSubNet').textContent = fmtTemplate(t.heroSubNet, {
+    ratio: ratioStr,
+    annualBase: formatEur(res.annualTaxableBaseCents, lang)
+  });
+
+  // Stacked ratio bar (empty when gross holiday pay is 0)
+  if (res.grossDoubleCents <= 0) {
+    el('barNet').style.width = '0%';
+    el('barRsz').style.width = '0%';
+    el('barTax').style.width = '0%';
+  } else {
+    const netPct = Math.max(0, (res.netPayoutCents / res.grossDoubleCents) * 100);
+    const rszPct = Math.max(0, (res.rszCents / res.grossDoubleCents) * 100);
+    const taxPct = Math.max(0, 100 - netPct - rszPct);
+    el('barNet').style.width = netPct.toFixed(2) + '%';
+    el('barRsz').style.width = rszPct.toFixed(2) + '%';
+    el('barTax').style.width = taxPct.toFixed(2) + '%';
+  }
+
+  // Dynamic exceptions summary
+  const excParts = [];
+  if (state.children > 0) excParts.push(t['child' + state.children]);
+  if (state.customAnnualCents !== null) {
+    excParts.push(fmtTemplate(t.exceptionsCustomAnnual, { amt: formatEurCompact(state.customAnnualCents, lang) }));
+  }
+  el('exceptionsSummary').textContent = excParts.length
+    ? fmtTemplate(t.exceptionsActive, { parts: excParts.join(' · ') })
+    : t.exceptionsSummary;
+
+  // KPI strip
+  el('kpiGross').textContent = formatEur(res.grossDoubleCents, lang);
+  el('kpiRsz').textContent = formatEur(res.rszCents, lang);
+  el('kpiTaxable').textContent = formatEur(res.taxableDoubleCents, lang);
+  el('kpiTax').textContent = formatEur(res.withholdingTaxCents, lang);
+
+  // Waterfall table
+  const wfRows = [
+    { label: t.rowMonthlyBase, rule: '100%', amt: state.monthlyGrossCents, cls: 'is-sub' },
+    { label: t.rowPart85, rule: fmtTemplate(t.rule85, { months: state.monthsWorked }), amt: res.part85Cents, cls: 'is-sub' },
+    { label: t.rowPart7, rule: fmtTemplate(t.rule7, { months: state.monthsWorked }), amt: res.part7Cents, cls: 'is-sub' },
+    { label: t.rowGrossDouble, rule: fmtTemplate(t.rule92, { months: state.monthsWorked }), amt: res.grossDoubleCents, cls: '' },
+    { label: t.rowRsz, rule: t.ruleRsz, amt: -res.rszCents, cls: '' },
+    { label: t.rowTaxableDouble, rule: t.ruleTaxable, amt: res.taxableDoubleCents, cls: 'is-sub' },
+    ...(res.childExemptionCents > 0 ? [{ label: t.rowChildExempt, rule: `${state.children}×`, amt: -res.childExemptionCents, cls: 'is-credit' }] : []),
+    ...(res.childReductionCents > 0 ? [{ label: t.rowRawTax, rule: fmtTemplate(t.ruleTier, { rate: tierRateStr }), amt: -res.rawWithholdingCents, cls: 'is-sub' }] : []),
+    ...(res.childReductionCents > 0 ? [{ label: t.rowChildRed, rule: `${state.children}×`, amt: res.childReductionCents, cls: 'is-credit' }] : []),
+    { label: t.rowTax, rule: fmtTemplate(t.ruleTier, { rate: tierRateStr }), amt: -res.withholdingTaxCents, cls: '' },
+    { label: t.rowNet, rule: `${ratioStr}%`, amt: res.netPayoutCents, cls: 'is-total' }
+  ];
+
+  const tbody = el('waterfallBody');
+  tbody.textContent = '';
+  for (const r of wfRows) {
+    const tr = document.createElement('tr');
+    if (r.cls) tr.className = r.cls;
+    const td1 = document.createElement('td');
+    td1.textContent = r.label;
+    const td2 = document.createElement('td');
+    td2.className = 'rule-col';
+    td2.dir = 'ltr';
+    td2.textContent = r.rule;
+    const td3 = document.createElement('td');
+    td3.className = 'num';
+    td3.dir = 'ltr';
+    td3.textContent = formatEur(r.amt, lang);
+    tr.append(td1, td2, td3);
+    tbody.append(tr);
+  }
+
+  // Bijlage III tiers card
+  let refLine = fmtTemplate(t.tiersRefLine, {
+    annualBase: formatEur(res.annualTaxableBaseCents, lang),
+    rate: tierRateStr
+  });
+  if (res.nextTier && res.headroomToNextTierCents !== null) {
+    refLine += ' ' + fmtTemplate(t.tiersHeadroom, {
+      room: formatEurCompact(res.headroomToNextTierCents, lang),
+      nextRate: (res.nextTier.rateBps / 100).toFixed(2)
+    });
+  }
+  el('tiersRefLine').textContent = refLine;
+
+  const tList = el('tiersList');
+  tList.textContent = '';
+  for (let i = 0; i < BIJLAGE_III_TIERS.length; i++) {
+    const tier = BIJLAGE_III_TIERS[i];
+    const pill = document.createElement('div');
+    pill.className = 'tier-pill' + (i === res.tier.index ? ' is-current' : '');
+    const rangeSpan = document.createElement('span');
+    if (tier.fromCents === 0) {
+      rangeSpan.textContent = fmtTemplate(t.tierUpTo, { to: formatEurCompact(tier.upToCents, lang) });
+    } else if (!Number.isFinite(tier.upToCents)) {
+      rangeSpan.textContent = fmtTemplate(t.tierAbove, { from: formatEurCompact(tier.fromCents, lang) });
+    } else {
+      rangeSpan.textContent = fmtTemplate(t.tierRange, {
+        from: formatEurCompact(tier.fromCents, lang),
+        to: formatEurCompact(tier.upToCents, lang)
+      });
+    }
+    const rateStrong = document.createElement('strong');
+    rateStrong.dir = 'ltr';
+    rateStrong.textContent = `${(tier.rateBps / 100).toFixed(2)}%`;
+    pill.append(rangeSpan, rateStrong);
+    tList.append(pill);
+  }
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle + ' (BE)';
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  el('customAnnualInput').setAttribute('placeholder', t.customAnnualPlaceholder);
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'be-vakantiegeld', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  updateLawBanner();
+  syncFormControlsFromState();
+  render();
+}
+
+// Mobile tabs
+function setActiveTab(tabName) {
+  const calcActive = tabName === 'calc';
+  el('tabCalc').setAttribute('aria-selected', String(calcActive));
+  el('tabBreakdown').setAttribute('aria-selected', String(!calcActive));
+  el('panelCalc').classList.toggle('is-active', calcActive);
+  el('panelBreakdown').classList.toggle('is-active', !calcActive);
+}
+el('tabCalc').onclick = () => setActiveTab('calc');
+el('tabBreakdown').onclick = () => setActiveTab('breakdown');
+el('mobileSeeDetails').onclick = () => setActiveTab('breakdown');
+
+// Inputs
+el('salaryInput').oninput = () => {
+  const cents = checkSalary();
+  if (cents === null) return;
+  state = normalizeConfig({ ...state, monthlyGrossCents: cents });
+  saveState();
+  render();
+};
+
+el('monthsInput').oninput = () => {
+  const raw = Number(el('monthsInput').value);
+  if (Number.isFinite(raw)) {
+    state = normalizeConfig({ ...state, monthsWorked: raw });
+    saveState();
+    render();
+  }
+};
+el('monthsInput').onblur = () => {
+  el('monthsInput').value = String(state.monthsWorked);
+};
+
+for (const btn of document.querySelectorAll('.preset-btn')) {
+  btn.onclick = () => {
+    const pCents = Number(btn.dataset.preset);
+    state = normalizeConfig({ ...state, monthlyGrossCents: pCents });
+    saveState();
+    syncFormControlsFromState();
+    render();
+  };
+}
+
+for (const btn of document.querySelectorAll('.month-chip')) {
+  btn.onclick = () => {
+    const mVal = Number(btn.dataset.months);
+    state = normalizeConfig({ ...state, monthsWorked: mVal });
+    saveState();
+    el('monthsInput').value = String(state.monthsWorked);
+    render();
+  };
+}
+
+el('childrenSelect').onchange = () => {
+  state = normalizeConfig({ ...state, children: Number(el('childrenSelect').value) });
+  saveState();
+  render();
+};
+
+el('customAnnualInput').oninput = () => {
+  const raw = el('customAnnualInput').value.trim();
+  const val = raw === '' ? null : parseEuroToCents(raw, currentLang());
+  if (raw !== '' && val === null) { checkSalary(); return; }
+  state = normalizeConfig({ ...state, customAnnualCents: val });
+  saveState();
+  render();
+};
+
+// Copy, Print, Reset & Undo
+async function copyText(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+el('copyBtn').onclick = async () => {
+  const lang = currentLang();
+  const t = messages[lang];
+  const res = evaluateDoubleHolidayPay(state);
+  const summary = [
+    `${t.appTitle} (${state.year}, ${state.monthsWorked}/12, BE)`,
+    `${t.rowMonthlyBase}: ${formatEur(state.monthlyGrossCents, lang)}`,
+    `${t.rowGrossDouble}: ${formatEur(res.grossDoubleCents, lang)}`,
+    `${t.rowRsz}: ${formatEur(-res.rszCents, lang)}`,
+    `${t.rowTax} (${(res.tier.rateBps / 100).toFixed(2)}%): ${formatEur(-res.withholdingTaxCents, lang)}`,
+    `${t.rowNet}: ${formatEur(res.netPayoutCents, lang)} (${res.netRatioPct.toFixed(1)}%)`
+  ].join('\n');
+  const ok = await copyText(summary);
+  showToast(ok ? t.copyDone : t.shareFailed);
+};
+
+el('printBtn').onclick = () => {
+  if (typeof window.print === 'function') window.print();
+};
+
+el('resetBtn').onclick = () => {
+  const t = messages[currentLang()];
+  undoSnapshot = { ...state };
+  undoType = 'sample';
+  state = normalizeConfig(DEFAULT_STATE);
+  saveState();
+  syncFormControlsFromState();
+  render();
+  showToast(t.resetDone, { canUndo: true });
+};
+
+el('resetAllBtn').onclick = () => {
+  const t = messages[currentLang()];
+  undoSnapshot = { state: { ...state }, lang: choice };
+  undoType = 'all';
+  try {
+    localStorage.removeItem('archive:be-vakantiegeld:v002:' + stateKey);
+    localStorage.removeItem('archive:be-vakantiegeld:v002:' + storageKey);
+  } catch {}
+  choice = undefined;
+  state = normalizeConfig(DEFAULT_STATE);
+  if (dialog.open) dialog.close();
+  translate();
+  showToast(t.resetAllDone, { canUndo: true });
+};
+
+toastUndo.onclick = () => {
+  if (!undoSnapshot) return;
+  if (undoType === 'all') {
+    state = normalizeConfig(undoSnapshot.state);
+    choice = undoSnapshot.lang;
+    try {
+      if (choice) localStorage.setItem('archive:be-vakantiegeld:v002:' + storageKey, choice);
+      else localStorage.removeItem('archive:be-vakantiegeld:v002:' + storageKey);
+    } catch {}
+    saveState();
+    translate();
+  } else {
+    state = normalizeConfig(undoSnapshot);
+    saveState();
+    syncFormControlsFromState();
+    render();
+  }
+  undoSnapshot = null;
+  toast.classList.remove('show');
+  toastUndo.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+};
+
+// Language & Help dialog
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:be-vakantiegeld:v002:' + storageKey, choice);
+    else localStorage.removeItem('archive:be-vakantiegeld:v002:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+const shareBtn = el('shareBtn');
+if (shareBtn) {
+  shareBtn.onclick = async () => {
+    const t = messages[currentLang()];
+    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+    const title = document.title;
+    const summary = url ? `${t.shareSummary} ${url}` : t.shareSummary;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(url ? { title, text: t.shareSummary, url } : { title, text: t.shareSummary });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    const ok = await copyText(summary);
+    showToast(ok ? t.shareCopied : t.shareFailed);
+  };
+}
+
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'be-vakantiegeld-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
