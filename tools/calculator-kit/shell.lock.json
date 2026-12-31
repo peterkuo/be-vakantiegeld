@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "be-vakantiegeld",
+  "defaultLang": "nl",
+  "accent": "#1d4ed8",
+  "accentSoft": "#dbeafe",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "b6ba11396263b5a80f8c81e1a5c31bda063e8cffcb47cfc2310af2a6f445dba8",
+    "site.js": "6c52d16e525e4c87e74b6ad5f10984352c7c8158e74d1921fd5036064f792078",
+    "download.js": "0875cf0553654498ed2f2bf2c1c94347b212475dd15a63f5d055f2035254f6ca",
+    "style.css": "77cf4aba7dd4efa7f72ff50bbbc25dabadfc485036a457c1212b98100958fb7f"
+  }
+}

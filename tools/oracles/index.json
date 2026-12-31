@@ -1,0 +1,1119 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "be-vakantiegeld",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "3,500.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "3500",
+          350000
+        ],
+        [
+          "3500.00",
+          350000
+        ],
+        [
+          "2070.48",
+          207048
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "3500.123",
+          null
+        ]
+      ],
+      "basis": "BE-EUR-SALARY: Strict non-negative EUR parser (0.00..1000000.00, 2 decimal places / eurocents, ungrouped, unsigned)"
+    },
+    "fields": {
+      "workerStatusField": {
+        "field": "workerStatus",
+        "outputId": "grossHolidayPayEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "arbeider",
+          498312
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "ambtenaar",
+            null
+          ],
+          [
+            "freelance",
+            null
+          ]
+        ],
+        "basis": "Belgian statutory holiday pay worker status enum (bediende / arbeider)"
+      },
+      "monthlyGrossEurField": {
+        "field": "monthlyGrossEur",
+        "outputId": "grossHolidayPayEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "4000.00",
+          368000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "3,500.00",
+            null
+          ],
+          [
+            "3500.123",
+            null
+          ]
+        ],
+        "basis": "Monthly gross salary in EUR for Bediende (0.00..1000000.00, ungrouped, <=2dp)"
+      },
+      "workedMonthsPriorYearField": {
+        "field": "workedMonthsPriorYear",
+        "outputId": "grossHolidayPayEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "6",
+          161000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ]
+        ],
+        "basis": "Worked/assimilated months in prior holiday service year (integer 0..12)"
+      },
+      "priorYearGrossEurField": {
+        "field": "priorYearGrossEur",
+        "outputId": "grossHolidayPayEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "40000.00",
+          322000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "30,000.00",
+            null
+          ],
+          [
+            "30000.123",
+            null
+          ]
+        ],
+        "basis": "Prior-year total gross wages at 100% in EUR for Arbeider RJV (0.00..1000000.00, ungrouped, <=2dp)"
+      }
+    },
+    "boundaries": {
+      "bediendeZeroToOneMonth": {
+        "field": "workedMonthsPriorYear",
+        "outputId": "grossHolidayPayEur",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "0",
+          0
+        ],
+        "at": [
+          "1",
+          26833
+        ],
+        "after": [
+          "2",
+          53667
+        ],
+        "basis": "Bediende pro-rata months boundary: 0m=€0.00, 1m=€268.33, 2m=€536.67 on €3,500/mo"
+      },
+      "bediendeFullYearMonths": {
+        "field": "workedMonthsPriorYear",
+        "outputId": "grossHolidayPayEur",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "10",
+          268333
+        ],
+        "at": [
+          "11",
+          295167
+        ],
+        "after": [
+          "12",
+          322000
+        ],
+        "basis": "Bediende full-year cap: 10m=€2,683.33, 11m=€2,951.67, 12m=€3,220.00 (92%)"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 322000,
+        "rjvBase108Eur": 0,
+        "singleHolidayPortionEur": 0,
+        "doubleHolidayPortionEur": 322000,
+        "rszSubjectPortionEur": 297500,
+        "rszExemptPortionEur": 24500,
+        "specialRszEur": 38883,
+        "taxableHolidayPayEur": 283117,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Default & LAW-SPEC Case 1: Bediende €3,500/mo, 12m -> €3,220.00 gross, €388.83 RSZ, €2,831.17 taxable — 3500*0.92=3220.00; 85%=2975.00; 7%=245.00; 2975*13.07%=388.83; taxable=2831.17"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "6",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 161000,
+        "rszSubjectPortionEur": 148750,
+        "rszExemptPortionEur": 12250,
+        "specialRszEur": 19442,
+        "taxableHolidayPayEur": 141558,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Bediende €3,500/mo, 6m -> €1,610.00 gross, €194.42 RSZ, €1,415.58 taxable — 3500*0.92*6/12=1610.00; 85%=1487.50; 1487.50*13.07%=194.41625->194.42; taxable=1415.58"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "4000.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 368000,
+        "rszSubjectPortionEur": 340000,
+        "rszExemptPortionEur": 28000,
+        "specialRszEur": 44438,
+        "taxableHolidayPayEur": 323562,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Bediende €4,000/mo, 12m -> €3,680.00 gross, €444.38 RSZ, €3,235.62 taxable — 4000*0.92=3680.00; 85%=3400.00; 3400*13.07%=444.38; taxable=3235.62"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 498312,
+        "rjvBase108Eur": 3240000,
+        "singleHolidayPortionEur": 259200,
+        "doubleHolidayPortionEur": 239112,
+        "rszSubjectPortionEur": 0,
+        "rszExemptPortionEur": 0,
+        "specialRszEur": 0,
+        "taxableHolidayPayEur": 498312,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Arbeider RJV €30,000 prior gross -> 108% €32,400 × 15.38% = €4,983.12 — 30000*1.08=32400; 32400*15.38%=4983.12; single 8%=2592.00; double 7.38%=2391.12"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "40000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 664416,
+        "rjvBase108Eur": 4320000,
+        "singleHolidayPortionEur": 345600,
+        "doubleHolidayPortionEur": 318816,
+        "rszSubjectPortionEur": 0,
+        "rszExemptPortionEur": 0,
+        "specialRszEur": 0,
+        "taxableHolidayPayEur": 664416,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Arbeider RJV €40,000 prior gross -> 108% €43,200 × 15.38% = €6,644.16 — 40000*1.08=43200; 43200*15.38%=6644.16; single 8%=3456.00; double 7.38%=3188.16"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "2500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 230000,
+        "rszSubjectPortionEur": 212500,
+        "rszExemptPortionEur": 17500,
+        "specialRszEur": 27774,
+        "taxableHolidayPayEur": 202226,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €2,500/mo, 12m -> €2,300.00 gross, €277.74 RSZ, €2,022.26 taxable — 2500*0.92=2300.00; 85%=2125.00; 2125*13.07%=277.7375->277.74; taxable=2022.26"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "5000.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 460000,
+        "rszSubjectPortionEur": 425000,
+        "rszExemptPortionEur": 35000,
+        "specialRszEur": 55548,
+        "taxableHolidayPayEur": 404452,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €5,000/mo, 12m -> HALF_UP RSZ €555.48 — 5000*0.92=4600.00; 85%=4250.00; 4250*13.07%=555.475->555.48 HALF_UP; taxable=4044.52"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "6000.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 552000,
+        "rszSubjectPortionEur": 510000,
+        "rszExemptPortionEur": 42000,
+        "specialRszEur": 66657,
+        "taxableHolidayPayEur": 485343,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €6,000/mo, 12m -> €5,520.00 gross, €666.57 RSZ, €4,853.43 taxable — 6000*0.92=5520.00; 85%=5100.00; 5100*13.07%=666.57; taxable=4853.43"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "8000.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 736000,
+        "rszSubjectPortionEur": 680000,
+        "rszExemptPortionEur": 56000,
+        "specialRszEur": 88876,
+        "taxableHolidayPayEur": 647124,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €8,000/mo, 12m -> €7,360.00 gross, €888.76 RSZ, €6,471.24 taxable — 8000*0.92=7360.00; 85%=6800.00; 6800*13.07%=888.76; taxable=6471.24"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "0",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 0,
+        "rszSubjectPortionEur": 0,
+        "rszExemptPortionEur": 0,
+        "specialRszEur": 0,
+        "taxableHolidayPayEur": 0,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €3,500/mo, 0m -> €0.00 — 0 worked months yields €0.00 double holiday pay"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "1",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 26833,
+        "rszSubjectPortionEur": 24792,
+        "rszExemptPortionEur": 2041,
+        "specialRszEur": 3240,
+        "taxableHolidayPayEur": 23593,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €3,500/mo, 1m -> €268.33 gross, €32.40 RSZ, €235.93 taxable — 3500*92/1200=268.333->268.33; 85%=247.92; 7%=20.41; RSZ=32.40; taxable=235.93"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "3",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 80500,
+        "rszSubjectPortionEur": 74375,
+        "rszExemptPortionEur": 6125,
+        "specialRszEur": 9721,
+        "taxableHolidayPayEur": 70779,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €3,500/mo, 3m -> €805.00 gross, €97.21 RSZ, €707.79 taxable — 3500*0.92*3/12=805.00; 85%=743.75; 743.75*13.07%=97.208->97.21; taxable=707.79"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "9",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 241500,
+        "rszSubjectPortionEur": 223125,
+        "rszExemptPortionEur": 18375,
+        "specialRszEur": 29162,
+        "taxableHolidayPayEur": 212338,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €3,500/mo, 9m -> €2,415.00 gross, €291.62 RSZ, €2,123.38 taxable — 3500*0.92*9/12=2415.00; 85%=2231.25; 2231.25*13.07%=291.624->291.62; taxable=2123.38"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "11",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 295167,
+        "rszSubjectPortionEur": 272708,
+        "rszExemptPortionEur": 22459,
+        "specialRszEur": 35643,
+        "taxableHolidayPayEur": 259524,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €3,500/mo, 11m -> €2,951.67 gross, €356.43 RSZ, €2,595.24 taxable — 3500*92*11/1200=2951.667->2951.67; 85%=2727.08; RSZ=356.43; taxable=2595.24"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "2070.48",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 190484,
+        "rszSubjectPortionEur": 175991,
+        "rszExemptPortionEur": 14493,
+        "specialRszEur": 23002,
+        "taxableHolidayPayEur": 167482,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €2,070.48/mo (min wage), 12m -> €1,904.84 gross, €230.02 RSZ — 2070.48*0.92=1904.8416->1904.84; 85%=1759.91; RSZ=230.02; taxable=1674.82"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3333.33",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 306666,
+        "rszSubjectPortionEur": 283333,
+        "rszExemptPortionEur": 23333,
+        "specialRszEur": 37032,
+        "taxableHolidayPayEur": 269634,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €3,333.33/mo, 12m -> €3,066.66 gross, €370.32 RSZ — 3333.33*0.92=3066.6636->3066.66; 85%=2833.33; RSZ=370.32; taxable=2696.34"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "4500.00",
+        "workedMonthsPriorYear": "8",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 276000,
+        "rszSubjectPortionEur": 255000,
+        "rszExemptPortionEur": 21000,
+        "specialRszEur": 33329,
+        "taxableHolidayPayEur": 242671,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende €4,500/mo, 8m -> HALF_UP RSZ €333.29 — 4500*0.92*8/12=2760.00; 85%=2550.00; 2550*13.07%=333.285->333.29 HALF_UP"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "0.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 0,
+        "rszSubjectPortionEur": 0,
+        "rszExemptPortionEur": 0,
+        "specialRszEur": 0,
+        "taxableHolidayPayEur": 0,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "ZERO BOUNDARY: Bediende €0.00/mo, 12m -> all zeros — Zero monthly gross yields €0.00"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "99999.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 322000,
+        "rjvBase108Eur": 0,
+        "specialRszEur": 38883,
+        "taxableHolidayPayEur": 283117,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Bediende ignores priorYearGrossEur=99999.00 — Bediende mode depends only on monthlyGrossEur & workedMonthsPriorYear"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "20000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 332208,
+        "rjvBase108Eur": 2160000,
+        "singleHolidayPortionEur": 172800,
+        "doubleHolidayPortionEur": 159408,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €20,000 prior gross -> €3,322.08 — 20000*1.08=21600; 21600*15.38%=3322.08; single=1728.00; double=1594.08"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "25000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 415260,
+        "rjvBase108Eur": 2700000,
+        "singleHolidayPortionEur": 216000,
+        "doubleHolidayPortionEur": 199260,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €25,000 prior gross -> €4,152.60 — 25000*1.08=27000; 27000*15.38%=4152.60; single=2160.00; double=1992.60"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "35000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 581364,
+        "rjvBase108Eur": 3780000,
+        "singleHolidayPortionEur": 302400,
+        "doubleHolidayPortionEur": 278964,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €35,000 prior gross -> €5,813.64 — 35000*1.08=37800; 37800*15.38%=5813.64; single=3024.00; double=2789.64"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "50000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 830520,
+        "rjvBase108Eur": 5400000,
+        "singleHolidayPortionEur": 432000,
+        "doubleHolidayPortionEur": 398520,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €50,000 prior gross -> €8,305.20 — 50000*1.08=54000; 54000*15.38%=8305.20; single=4320.00; double=3985.20"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "60000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 996624,
+        "rjvBase108Eur": 6480000,
+        "singleHolidayPortionEur": 518400,
+        "doubleHolidayPortionEur": 478224,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €60,000 prior gross -> €9,966.24 — 60000*1.08=64800; 64800*15.38%=9966.24; single=5184.00; double=4782.24"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "10000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 166104,
+        "rjvBase108Eur": 1080000,
+        "singleHolidayPortionEur": 86400,
+        "doubleHolidayPortionEur": 79704,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €10,000 prior gross -> €1,661.04 — 10000*1.08=10800; 10800*15.38%=1661.04; single=864.00; double=797.04"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "15000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 249156,
+        "rjvBase108Eur": 1620000,
+        "singleHolidayPortionEur": 129600,
+        "doubleHolidayPortionEur": 119556,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €15,000 prior gross -> €2,491.56 — 15000*1.08=16200; 16200*15.38%=2491.56; single=1296.00; double=1195.56"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "28750.50"
+      },
+      "expected": {
+        "grossHolidayPayEur": 477557,
+        "rjvBase108Eur": 3105054,
+        "singleHolidayPortionEur": 248404,
+        "doubleHolidayPortionEur": 229153,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €28,750.50 cents rounding -> €4,775.57 — 28750.50*1.08=31050.54; *15.38%=4775.573->4775.57; single=2484.04; double=2291.53"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "33333.33"
+      },
+      "expected": {
+        "grossHolidayPayEur": 553680,
+        "rjvBase108Eur": 3600000,
+        "singleHolidayPortionEur": 288000,
+        "doubleHolidayPortionEur": 265680,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV €33,333.33 cents rounding -> €5,536.80 — 33333.33*1.08=35999.9964->36000.00; *15.38%=5536.799->5536.80; single=2880.00; double=2656.80"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "0.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 0,
+        "rjvBase108Eur": 0,
+        "singleHolidayPortionEur": 0,
+        "doubleHolidayPortionEur": 0,
+        "specialRszEur": 0,
+        "taxableHolidayPayEur": 0,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "ZERO BOUNDARY: Arbeider RJV €0.00 prior gross -> all zeros — Zero prior-year gross yields €0.00"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "9000.00",
+        "workedMonthsPriorYear": "3",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 498312,
+        "rjvBase108Eur": 3240000,
+        "singleHolidayPortionEur": 259200,
+        "doubleHolidayPortionEur": 239112,
+        "specialRszEur": 0,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "Arbeider RJV ignores monthlyGrossEur=9000.00 and workedMonthsPriorYear=3 — Arbeider mode depends only on priorYearGrossEur"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "100000.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 9200000,
+        "rszSubjectPortionEur": 8500000,
+        "rszExemptPortionEur": 700000,
+        "specialRszEur": 1110950,
+        "taxableHolidayPayEur": 8089050,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "HIGH BOUNDARY: Bediende €100,000/mo, 12m -> €92,000.00 gross, €11,109.50 RSZ — 100000*0.92=92000; 85%=85000; RSZ=11109.50; taxable=80890.50"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "100000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 1661040,
+        "rjvBase108Eur": 10800000,
+        "singleHolidayPortionEur": 864000,
+        "doubleHolidayPortionEur": 797040,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "HIGH BOUNDARY: Arbeider RJV €100,000 prior gross -> €16,610.40 — 100000*1.08=108000; 108000*15.38%=16610.40"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-01-01",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "bediende",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 322000,
+        "specialRszEur": 38883,
+        "taxableHolidayPayEur": 283117,
+        "isBediende": true
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "WINDOW START 2026-01-01: Default Bediende — Active on effective start date 2026-01-01"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-12-31",
+      "ruleVersion": "be-vakantiegeld-rjv-rsz-2026",
+      "input": {
+        "workerStatus": "arbeider",
+        "monthlyGrossEur": "3500.00",
+        "workedMonthsPriorYear": "12",
+        "priorYearGrossEur": "30000.00"
+      },
+      "expected": {
+        "grossHolidayPayEur": 498312,
+        "rjvBase108Eur": 3240000,
+        "isBediende": false
+      },
+      "sourceRefs": [
+        "https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld"
+      ],
+      "derivation": [
+        "WINDOW END 2026-12-31: Arbeider RJV €30,000 — Active on effective end date 2026-12-31"
+      ]
+    }
+  ]
+}

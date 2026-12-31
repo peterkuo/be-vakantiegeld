@@ -1,0 +1,64 @@
+{
+  "slug": "be-vakantiegeld",
+  "region": "BE",
+  "modelFamily": "M11",
+  "defaultLang": "nl",
+  "themeColor": "#1e3a5f",
+  "bgColor": "#f6f4ef",
+  "displayNameEn": "Belgium Holiday Pay Calculator — Bedienden 92% & Arbeiders RJV 15.38% (2026)",
+  "displayNameZh": "比利時假期薪資 Vakantiegeld 試算 — 白領 92% 與藍領 RJV 15.38% (2026)",
+  "shortName": "BE Vakantiegeld 2026",
+  "descriptionEn": "Calculate Belgian statutory holiday pay (Vakantiegeld / Pécule de vacances) for both white-collar Bedienden (92% monthly gross pro-rata, 13.07% RSZ on 85%) and blue-collar Arbeiders via RJV (15.38% × 108% prior-year gross) offline.",
+  "langs": ["nl", "fr", "en", "zh-TW"],
+  "presets": {
+    "bediende12m": {
+      "workerStatus": "bediende",
+      "monthlyGrossEur": "3500.00",
+      "workedMonthsPriorYear": "12",
+      "priorYearGrossEur": "30000.00"
+    },
+    "bediende6m": {
+      "workerStatus": "bediende",
+      "monthlyGrossEur": "3500.00",
+      "workedMonthsPriorYear": "6",
+      "priorYearGrossEur": "30000.00"
+    },
+    "arbeider30k": {
+      "workerStatus": "arbeider",
+      "monthlyGrossEur": "3500.00",
+      "workedMonthsPriorYear": "12",
+      "priorYearGrossEur": "30000.00"
+    },
+    "arbeider40k": {
+      "workerStatus": "arbeider",
+      "monthlyGrossEur": "4000.00",
+      "workedMonthsPriorYear": "12",
+      "priorYearGrossEur": "40000.00"
+    }
+  },
+  "directoryNames": {
+    "en": "BE Vakantiegeld (92% & RJV)",
+    "zh-TW": "比利時假期薪資 Vakantiegeld (BE)",
+    "zh-CN": "比利时假期工资 Vakantiegeld (BE)",
+    "ja": "ベルギー休暇手当 Vakantiegeld (BE)",
+    "ko": "벨기에 휴가수당 Vakantiegeld (BE)",
+    "es": "Paga vacaciones Bélgica (BE)",
+    "pt": "Subsídio de férias Bélgica (BE)",
+    "fr": "Pécule de vacances Belgique (BE)",
+    "de": "Belgien Urlaubsgeld (BE)",
+    "it": "Indennità ferie Belgio (BE)",
+    "ru": "Отпускные Бельгия (BE)",
+    "tr": "Belçika Tatil Ücreti (BE)",
+    "ar": "بدل الإجازة بلجيكا (BE)",
+    "hi": "बेल्जियम अवकाश वेतन (BE)",
+    "bn": "বেলজিয়াম ছুটির বেতন (BE)",
+    "id": "Tunjangan Cuti Belgia (BE)",
+    "vi": "Phụ cấp nghỉ phép Bỉ (BE)",
+    "th": "โบนัสวันหยุดเบลเยียม (BE)"
+  },
+  "lawScopeZh": "比利時 2026 法定假期薪資 Vakantiegeld：白領 Bedienden（月薪 92% 依月數比例，85% 課 13.07% 特別 RSZ）與藍領 Arbeiders RJV／ONVA（前一年毛薪 × 108% × 15.38%，含 8% 單薪與 7.38% 雙薪）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "比利時白領 92% 與藍領 RJV 15.38% × 108% 假期薪資 2026 即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（法定假期薪資總額、應稅／雙薪拆分、RSZ／108% 基數）與完整明細",
+  "phoneReasonZh": "行動裝置快速切換比利時白領（92%）與藍領 RJV（15.38% × 108%）假期薪資試算",
+  "desktopReasonZh": "桌面瀏覽器核對比利時 RJV／RSZ 2026 法定假期薪資公式、明細與列印存檔"
+}

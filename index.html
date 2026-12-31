@@ -1,267 +1,213 @@
 <!doctype html>
-<html lang="en" data-region="BE">
+<html lang="nl" data-region="BE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Belgian white-collar Double Holiday Pay (Dubbel Vakantiegeld) net estimator: 92% gross, 13.07% RSZ on 85%, Bijlage III exceptional withholding rate. 100% local and offline.">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="description" content="Calculate Belgian statutory holiday pay (Vakantiegeld / Pécule de vacances) for both white-collar Bedienden (92% monthly gross pro-rata, 13.07% RSZ on 85%) and blue-collar Arbeiders via RJV (15.38% × 108% prior-year gross) offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BE Dubbel Vakantiegeld">
-  <meta property="og:description" content="Estimate Belgian white-collar net Double Holiday Pay (92% gross, 13.07% RSZ on 85%, Bijlage III withholding) offline.">
-  <title>BE Dubbel Vakantiegeld</title>
+  <meta property="og:title" content="Vakantiegeld Calculator België — Bedienden 92% &amp; Arbeiders RJV (2026)">
+  <meta property="og:description" content="Offline calculator for Belgian holiday pay: White-collar Bedienden (92% monthly gross, 13.07% RSZ on 85%) and Blue-collar Arbeiders RJV (15.38% × 108% prior-year gross).">
+  <title>Vakantiegeld Calculator België — Bedienden 92% &amp; Arbeiders RJV (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
-  <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header class="app-header">
+  <a class="skip-link" href="#main" data-text="skipToMain">Ga naar calculator</a>
+  <main id="main">
+    <header class="topbar">
       <div class="brand">
-        <strong id="appTitle" data-text="appTitle">BE Vakantiegeld</strong>
-        <span class="region-pill" dir="ltr">BE</span>
-        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4" fill="none"></circle>
+            <path d="M12 5v2M12 17v2M5 12h2M17 12h2" fill="none"></path>
+          </svg>
+          <strong data-text="appName">BE Vakantiegeld 2026</strong>
+        </div>
+        <span class="sub" data-text="appSub">België · Bedienden (92% pro rata · 13,07% RSZ op 85%) &amp; Arbeiders RJV (15,38% × 108%)</span>
       </div>
-      <button id="help" type="button" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
+      <div class="top-actions">
+        <label class="sr-only" for="langSelect" data-text="langLabel">Taal</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="nl" selected>Nederlands</option>
+          <option value="fr">Français</option>
+          <option value="en">EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="be-vakantiegeld-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline versie</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">Info</button>
+      </div>
     </header>
 
-    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="1"/></svg>
-      <span data-text="lawReviewBanner"></span>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">Gecoördineerde Wetten Jaarlijkse Vakantie (2026): Bedienden 92% maandloon (13,07% RSZ op 85%) · Arbeiders RJV 15,38% op 108% jaarloon</span>
     </div>
 
-    <nav class="tabs" role="tablist" aria-label="Views">
-      <button id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-text="tabCalc">Calculate</button>
-      <button id="tabBreakdown" type="button" role="tab" aria-selected="false" aria-controls="panelBreakdown" data-text="tabBreakdown">Breakdown &amp; Rates</button>
-    </nav>
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
 
-    <div class="workspace">
-      <section id="panelCalc" class="panel left-col is-active" aria-labelledby="tabCalc">
-        <div id="mobileHeroBar" class="card mobile-hero" aria-live="polite">
-          <div class="mobile-hero-top">
-            <span class="muted-label" data-text="heroTitle">Estimated net double holiday pay</span>
-            <span id="mobileHeroRatio" class="ratio-pill tabular" dir="ltr">0.0%</span>
-          </div>
-          <div class="mobile-hero-main">
-            <output id="mobileHeroNet" class="mobile-net tabular" dir="ltr">€ 0,00</output>
-            <button id="mobileSeeDetails" type="button" class="link-chip" data-text="seeDetails">Breakdown &amp; rates →</button>
-          </div>
-        </div>
-
-        <div class="card input-card">
-          <div class="field">
-            <div class="label-row">
-              <label for="salaryInput" class="field-label" data-text="salaryLabel">Gross monthly salary (EUR)</label>
-              <span id="taxYearPill" class="year-chip tabular" dir="ltr">2026</span>
-            </div>
-            <div class="euro-input-wrap">
-              <span class="currency-prefix" dir="ltr">€</span>
-              <input id="salaryInput" aria-describedby="salaryError" type="text" inputmode="decimal" size="1" autocomplete="off" value="3500" dir="ltr">
-            </div>
-            <small role="alert" id="salaryError"></small>
-            <div class="preset-row" role="group" aria-label="Quick salary examples">
-              <button type="button" class="preset-btn tabular" data-preset="250000">€ 2,500</button>
-              <button type="button" class="preset-btn tabular" data-preset="350000">€ 3,500</button>
-              <button type="button" class="preset-btn tabular" data-preset="450000">€ 4,500</button>
-              <button type="button" class="preset-btn tabular" data-preset="600000">€ 6,000</button>
-              <button type="button" class="preset-btn tabular" data-preset="800000">€ 8,000</button>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="monthsInput" class="field-label" data-text="monthsLabel">Months worked in holiday service year</label>
-            <div class="months-row">
-              <input id="monthsInput" type="number" inputmode="numeric" size="1" min="0" max="12" step="1" value="12" dir="ltr">
-              <span class="months-unit tabular" data-text="monthsUnit">/ 12 mo</span>
-            </div>
-            <div class="preset-row" role="group" aria-label="Months worked">
-              <button type="button" class="month-chip tabular" data-months="12">12/12</button>
-              <button type="button" class="month-chip tabular" data-months="9">9/12</button>
-              <button type="button" class="month-chip tabular" data-months="6">6/12</button>
-              <button type="button" class="month-chip tabular" data-months="3">3/12</button>
-            </div>
-          </div>
-
-          <details id="exceptionsDetails" class="exceptions-box">
-            <summary id="exceptionsSummary" data-text="exceptionsSummary">Exceptions: dependent children &amp; custom annual base (default: 0 children, 12× monthly)</summary>
-            <div class="exceptions-grid">
-              <label class="field">
-                <span class="field-label" data-text="childrenLabel">Dependent children</span>
-                <select id="childrenSelect">
-                  <option value="0" data-text="child0">0 children</option>
-                  <option value="1" data-text="child1">1 child</option>
-                  <option value="2" data-text="child2">2 children</option>
-                  <option value="3" data-text="child3">3 children</option>
-                  <option value="4" data-text="child4">4 children</option>
-                  <option value="5" data-text="child5">5+ children</option>
-                </select>
-              </label>
-              <label class="field">
-                <span class="field-label" data-text="customAnnualLabel">Custom annual taxable salary (optional EUR)</span>
-                <input id="customAnnualInput" type="text" inputmode="decimal" size="1" autocomplete="off" dir="ltr" placeholder="Auto">
-              </label>
-            </div>
-          </details>
-        </div>
-
-        <div class="action-row">
-          <button id="copyBtn" type="button" class="btn-secondary">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span data-text="copyBtn">Copy summary</span>
-          </button>
-          <button id="printBtn" type="button" class="btn-secondary">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
-            <span data-text="printBtn">Print / A4 PDF</span>
-          </button>
-          <button id="resetBtn" type="button" class="btn-ghost" data-text="resetBtn">Reset sample</button>
-        </div>
-
-        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
-      </section>
-
-      <section id="panelBreakdown" class="panel right-col" aria-labelledby="tabBreakdown">
-        <div class="card hero-card" aria-live="polite">
-          <div class="hero-top">
-            <span class="muted-label" data-text="heroTitle">Estimated net double holiday pay</span>
-            <span id="heroBadge" class="status-badge tabular" dir="ltr">2026 · 12/12 · 92%</span>
-          </div>
-          <div class="hero-value-row">
-            <output id="heroNet" class="hero-net tabular" dir="ltr">€ 0,00</output>
-          </div>
-          <div id="heroSubGross" class="hero-sub tabular" dir="ltr"></div>
-          <div id="heroSubNet" class="hero-sub tabular" dir="ltr"></div>
-
-          <div class="ratio-bar" aria-hidden="true">
-            <div id="barNet" class="bar-seg seg-net"></div>
-            <div id="barRsz" class="bar-seg seg-rsz"></div>
-            <div id="barTax" class="bar-seg seg-tax"></div>
-          </div>
-          <div class="bar-legend">
-            <span><i class="dot seg-net"></i><span data-text="legendNet">Net payout</span></span>
-            <span><i class="dot seg-rsz"></i><span data-text="legendRsz">RSZ 13.07% (on 85%)</span></span>
-            <span><i class="dot seg-tax"></i><span data-text="legendTax">Withholding tax</span></span>
-          </div>
-
-          <div class="kpi-grid tabular">
-            <div class="kpi-cell">
-              <span data-text="kpiGross">Gross double</span>
-              <strong id="kpiGross" dir="ltr">€ 0,00</strong>
-            </div>
-            <div class="kpi-cell">
-              <span data-text="kpiRsz">RSZ (on 85%)</span>
-              <strong id="kpiRsz" dir="ltr">€ 0,00</strong>
-            </div>
-            <div class="kpi-cell">
-              <span data-text="kpiTaxable">Taxable base</span>
-              <strong id="kpiTaxable" dir="ltr">€ 0,00</strong>
-            </div>
-            <div class="kpi-cell">
-              <span data-text="kpiTax">Withholding</span>
-              <strong id="kpiTax" dir="ltr">€ 0,00</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="card detail-card">
-          <h2 class="card-subtitle" data-text="waterfallTitle">Step-by-step calculation (white-collar)</h2>
-          <div class="table-wrap">
-            <table class="wf-table tabular">
-              <thead>
-                <tr>
-                  <th data-text="colStep">Component</th>
-                  <th data-text="colRule">Rule</th>
-                  <th class="num" data-text="colAmount">Amount</th>
-                </tr>
-              </thead>
-              <tbody id="waterfallBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card tiers-card">
-          <div class="tiers-head">
-            <h2 class="card-subtitle" data-text="tiersTitle">Bijlage III exceptional withholding tiers (Vakantiegeld)</h2>
-            <span id="tiersRefLine" class="tiers-ref tabular" dir="ltr"></span>
-          </div>
-          <div id="tiersList" class="tiers-grid tabular"></div>
-        </div>
-
-        <p class="disclaimer breakdown-disclaimer" data-text="disclaimerShort"></p>
-      </section>
-    </div>
-  </main>
-
-  <dialog aria-labelledby="guide">
-    <form method="dialog" class="dialog-head">
-      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <div class="dialog-top-actions">
-      <div class="lang-row">
-        <label for="language" data-text="language">Language</label>
-        <select id="language" aria-label="Language"></select>
-      </div>
-      <button id="shareBtn" type="button" class="btn-secondary" data-text="shareTool">Share tool</button>
-    </div>
-
-    <section class="help-section">
-      <h3 data-text="guideTitle">Belgium White-Collar Double Holiday Pay (2025–2026)</h3>
-      <p data-text="guideFormula"></p>
-      <p data-text="guideTax"></p>
-      <p data-text="guideNoteSingle"></p>
-      <p class="disclaimer" data-text="guideDisclaimer"></p>
+    <section class="mobile-summary-strip" aria-label="Vakantiegeld Summary">
+      <div class="ms-item"><span data-text="msGross">Bruto</span><strong id="msGrossVal">€ 3.220,00</strong></div>
+      <div class="ms-item"><span data-text="msTaxable">Belastbaar</span><strong id="msTaxableVal">€ 2.831,17</strong></div>
+      <div class="ms-item"><span data-text="msMeta">RSZ / 108%</span><strong id="msMetaVal">€ 388,83</strong></div>
     </section>
 
-    <div class="danger-zone">
-      <button id="resetAllBtn" type="button" class="btn-ghost-danger" data-text="resetAllBtn">Reset all local data</button>
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Statuut &amp; Loongegevens (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Herstellen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="bediende12m" data-text="presetBed12">Bediende 12/12 (€3.500)</button>
+          <button type="button" class="chip" data-preset="bediende6m" data-text="presetBed6">Bediende 6/12 (€3.500)</button>
+          <button type="button" class="chip" data-preset="arbeider30k" data-text="presetArb30">Arbeider RJV (€30.000)</button>
+          <button type="button" class="chip" data-preset="arbeider40k" data-text="presetArb40">Arbeider RJV (€40.000)</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="workerStatus" data-text="lblStatus">Werknemersstatuut</label>
+            <select id="workerStatus" name="workerStatus">
+              <option value="bediende" data-text="optBediende" selected>Bediende (92% maandloon)</option>
+              <option value="arbeider" data-text="optArbeider">Arbeider RJV (15,38%×108%)</option>
+            </select>
+            <small class="hint" data-text="hintStatus">Bediende: werkgever betaalt 92% dubbel vakantiegeld. Arbeider: RJV betaalt 15,38% op 108% van het bruto jaarloon.</small>
+          </div>
+          <div class="field">
+            <label for="monthlyGrossEur" data-text="lblMonthlyGross">Brutomaandloon (EUR)</label>
+            <input id="monthlyGrossEur" name="monthlyGrossEur" type="text" inputmode="decimal" autocomplete="off" value="3500.00">
+            <small class="hint" data-text="hintMonthlyGross">Huidig brutomaandloon voor bedienden (0–1.000.000 EUR, zonder duizendtallen).</small>
+          </div>
+          <div class="field">
+            <label for="workedMonthsPriorYear" data-text="lblWorkedMonths">Gewerkte maanden vorig jaar (0–12)</label>
+            <input id="workedMonthsPriorYear" name="workedMonthsPriorYear" type="text" inputmode="numeric" autocomplete="off" value="12">
+            <small class="hint" data-text="hintWorkedMonths">Aantal gewerkte of gelijkgestelde maanden in het vakantiedienstjaar (bedienden).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="priorYearGrossEur" data-text="lblPriorGross">Bruto jaarloon vorig jaar 100% (EUR)</label>
+            <input id="priorYearGrossEur" name="priorYearGrossEur" type="text" inputmode="decimal" autocomplete="off" value="30000.00">
+            <small class="hint" data-text="hintPriorGross">Totaal bruto jaarloon (100%) van het vakantiedienstjaar voor arbeiders (RJV-basis wordt × 108%).</small>
+          </div>
+        </div>
+
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Bewaren in deze browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Opgeslagen gegevens wissen</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Wissen bevestigen?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Annuleren</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Vakantiegeld Berekening (2026)</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Kopiëren</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">CSV-export</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Delen</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">A4 afdrukken</button>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiGross">Bruto vakantiegeld</span>
+            <strong id="kpiGrossVal" class="kpi-value">€ 3.220,00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiTaxable">Belastbaar / RJV bruto</span>
+            <strong id="kpiTaxableVal" class="kpi-value">€ 2.831,17</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiRsz">Bijzondere RSZ (13,07%)</span>
+            <strong id="kpiRszVal" class="kpi-value">€ 388,83</strong>
+          </div>
+          <div class="kpi">
+            <span id="kpiSecondaryLabel" class="kpi-label" data-text="kpiSecondaryBed">RSZ-basis (85% deel)</span>
+            <strong id="kpiSecondaryVal" class="kpi-value">€ 2.975,00</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Wettelijke berekeningsdetails (RJV / RSZ)</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowStatus">Toegepast statuut</dt><dd id="rowStatusVal">—</dd></div>
+            <div><dt data-text="rowFormula">Wettelijke formule</dt><dd id="rowFormulaVal">—</dd></div>
+            <div><dt data-text="rowRjvBase">RJV-loonbasis (108% van jaarloon)</dt><dd id="rowRjvBaseVal">—</dd></div>
+            <div><dt data-text="rowSinglePortion">Enkel vakantiegeld (8% van 108%)</dt><dd id="rowSinglePortionVal">—</dd></div>
+            <div><dt data-text="rowDoublePortion">Dubbel vakantiegeld deel</dt><dd id="rowDoublePortionVal">—</dd></div>
+            <div><dt data-text="rowGross">Bruto vakantiegeld totaal</dt><dd id="rowGrossVal">—</dd></div>
+            <div><dt data-text="rowRszSubject">RSZ-onderworpen deel (85%)</dt><dd id="rowRszSubjectVal">—</dd></div>
+            <div><dt data-text="rowRszExempt">RSZ-vrijgesteld deel (7%)</dt><dd id="rowRszExemptVal">—</dd></div>
+            <div><dt data-text="rowSpecialRsz">Bijzondere werknemers-RSZ (13,07%)</dt><dd id="rowSpecialRszVal">—</dd></div>
+            <div><dt data-text="rowTaxable">Belastbaar voor bedrijfsvoorheffing</dt><dd id="rowTaxableVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Klembord geblokkeerd — selecteer en kopieer de tekst hieronder:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Sluiten</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
+        </div>
+      </section>
     </div>
 
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Wettelijke bronnen (2026) &amp; Afbakening</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.rjv.fgov.be/nl/werknemers/bedrag-van-het-vakantiegeld" target="_blank" rel="noopener noreferrer">RJV / ONVA — Berekening Vakantiegeld Arbeiders (15,38% op 108% van het brutoloon)</a></li>
+        <li><a href="https://www.socialsecurity.be/" target="_blank" rel="noopener noreferrer">Socialsecurity.be (RSZ / ONSS) — Dubbel Vakantiegeld Bedienden (92% pro rata &amp; 13,07% RSZ op 85%)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">Info</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Sluiten</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>be-vakantiegeld-rjv-rsz-2026</code> · <span id="activeVersion">v004</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="be-vakantiegeld.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatische online updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Controleren op updates</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=be-vakantiegeld&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

@@ -1,0 +1,201 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "3,500.00",
+      null
+    ],
+    "min": "0",
+    "max": "100000000",
+    "extra": [
+      [
+        "0",
+        0
+      ],
+      [
+        "3500",
+        350000
+      ],
+      [
+        "3500.00",
+        350000
+      ],
+      [
+        "2070.48",
+        207048
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "3500.123",
+        null
+      ]
+    ],
+    "basis": "BE-EUR-SALARY: Strict non-negative EUR parser (0.00..1000000.00, 2 decimal places / eurocents, ungrouped, unsigned)"
+  },
+  "fields": {
+    "workerStatusField": {
+      "field": "workerStatus",
+      "outputId": "grossHolidayPayEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "arbeider",
+        498312
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "ambtenaar",
+          null
+        ],
+        [
+          "freelance",
+          null
+        ]
+      ],
+      "basis": "Belgian statutory holiday pay worker status enum (bediende / arbeider)"
+    },
+    "monthlyGrossEurField": {
+      "field": "monthlyGrossEur",
+      "outputId": "grossHolidayPayEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "4000.00",
+        368000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-100.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "3,500.00",
+          null
+        ],
+        [
+          "3500.123",
+          null
+        ]
+      ],
+      "basis": "Monthly gross salary in EUR for Bediende (0.00..1000000.00, ungrouped, <=2dp)"
+    },
+    "workedMonthsPriorYearField": {
+      "field": "workedMonthsPriorYear",
+      "outputId": "grossHolidayPayEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "6",
+        161000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "13",
+          null
+        ],
+        [
+          "6.5",
+          null
+        ]
+      ],
+      "basis": "Worked/assimilated months in prior holiday service year (integer 0..12)"
+    },
+    "priorYearGrossEurField": {
+      "field": "priorYearGrossEur",
+      "outputId": "grossHolidayPayEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "40000.00",
+        322000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "30,000.00",
+          null
+        ],
+        [
+          "30000.123",
+          null
+        ]
+      ],
+      "basis": "Prior-year total gross wages at 100% in EUR for Arbeider RJV (0.00..1000000.00, ungrouped, <=2dp)"
+    }
+  },
+  "boundaries": {
+    "bediendeZeroToOneMonth": {
+      "field": "workedMonthsPriorYear",
+      "outputId": "grossHolidayPayEur",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "0",
+        0
+      ],
+      "at": [
+        "1",
+        26833
+      ],
+      "after": [
+        "2",
+        53667
+      ],
+      "basis": "Bediende pro-rata months boundary: 0m=€0.00, 1m=€268.33, 2m=€536.67 on €3,500/mo"
+    },
+    "bediendeFullYearMonths": {
+      "field": "workedMonthsPriorYear",
+      "outputId": "grossHolidayPayEur",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "10",
+        268333
+      ],
+      "at": [
+        "11",
+        295167
+      ],
+      "after": [
+        "12",
+        322000
+      ],
+      "basis": "Bediende full-year cap: 10m=€2,683.33, 11m=€2,951.67, 12m=€3,220.00 (92%)"
+    }
+  }
+}
