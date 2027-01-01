@@ -88,7 +88,8 @@ const messages = {
     clearCorruptOnly: 'Alleen opslag wissen',
     resetInputsToo: 'Opslag & velden herstellen',
     clearFailedNotice: 'Browseropslag kon niet worden gewist.',
-    retryClear: 'Opnieuw proberen'
+    retryClear: 'Opnieuw proberen',
+    shareApp: "Deel deze app"
   },
   fr: {
     title: 'Calculateur Pécule de Vacances Belgique — Employés 92% & Ouvriers ONVA (2026)',
@@ -177,7 +178,8 @@ const messages = {
     clearCorruptOnly: 'Effacer le stockage seul',
     resetInputsToo: 'Effacer & réinitialiser',
     clearFailedNotice: 'Impossible d’effacer le stockage du navigateur.',
-    retryClear: 'Réessayer'
+    retryClear: 'Réessayer',
+    shareApp: "Partager cette app"
   },
   en: {
     title: 'Belgium Holiday Pay Calculator — Bedienden 92% & Arbeiders RJV (2026)',
@@ -266,7 +268,8 @@ const messages = {
     clearCorruptOnly: 'Clear storage only',
     resetInputsToo: 'Clear storage & reset fields',
     clearFailedNotice: 'Failed to clear browser storage.',
-    retryClear: 'Retry clear'
+    retryClear: 'Retry clear',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '比利時假期薪資 Vakantiegeld 試算 — 白領 92% 與藍領 RJV 15.38% (2026)',
@@ -355,7 +358,8 @@ const messages = {
     clearCorruptOnly: '僅清除儲存資料',
     resetInputsToo: '清除儲存並重設欄位',
     clearFailedNotice: '無法清除瀏覽器儲存空間。',
-    retryClear: '重試清除'
+    retryClear: '重試清除',
+    shareApp: "分享這個 App"
   }
 };
 

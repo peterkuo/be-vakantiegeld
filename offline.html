@@ -10,7 +10,7 @@
   <meta property="og:title" content="Vakantiegeld Calculator België — Bedienden 92% &amp; Arbeiders RJV (2026)">
   <meta property="og:description" content="Offline calculator for Belgian holiday pay: White-collar Bedienden (92% monthly gross, 13.07% RSZ on 85%) and Blue-collar Arbeiders RJV (15.38% × 108% prior-year gross).">
   <title>Vakantiegeld Calculator België — Bedienden 92% &amp; Arbeiders RJV (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-dYQvV80OWJmPrciu+DHIjbnsgCA+IHFpPkgxlV+CNd8=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-ZYSoqmYuutTspEVgdK7Bf8obNnMWPiFegG4AbRpADMQ=' 'sha256-gA2YQBAafQm2qYqo30ikV2VpWfvznBH2w74DFJ4lBH4=' 'sha256-Bctc2UtCadxQP+EVFCVbUki8Gk1snFMeHKND0JehrIE='; style-src 'sha256-87or6AIFE++D34uLBbtMXwU0tPZkskxmiI3Li77yxk0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SD7ki5sQ/VyAmLGmK5h/JhT0U4QOtHodn96y+JypWds=' 'sha256-pcTTXyeJ2opJY3k6VDl0Zd0qPimvTEnMuP12YO5DQIM=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-ZYSoqmYuutTspEVgdK7Bf8obNnMWPiFegG4AbRpADMQ=' 'sha256-gA2YQBAafQm2qYqo30ikV2VpWfvznBH2w74DFJ4lBH4=' 'sha256-XDUWiNvXHpsY/ywIIPgiC/jy5w8ZxvxZZO54fX3DDgI='; style-src 'sha256-87or6AIFE++D34uLBbtMXwU0tPZkskxmiI3Li77yxk0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -621,9 +621,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <p data-text="fixedVersion"></p>
-  </dialog>
+    <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
+</dialog>
 <script>
-const RELEASE = 'v004';
+const RELEASE = 'v005';
 </script>
 <script>
 'use strict';
@@ -716,7 +717,8 @@ const messages = {
     clearCorruptOnly: 'Alleen opslag wissen',
     resetInputsToo: 'Opslag & velden herstellen',
     clearFailedNotice: 'Browseropslag kon niet worden gewist.',
-    retryClear: 'Opnieuw proberen'
+    retryClear: 'Opnieuw proberen',
+    shareApp: "Deel deze app"
   },
   fr: {
     title: 'Calculateur Pécule de Vacances Belgique — Employés 92% & Ouvriers ONVA (2026)',
@@ -805,7 +807,8 @@ const messages = {
     clearCorruptOnly: 'Effacer le stockage seul',
     resetInputsToo: 'Effacer & réinitialiser',
     clearFailedNotice: 'Impossible d’effacer le stockage du navigateur.',
-    retryClear: 'Réessayer'
+    retryClear: 'Réessayer',
+    shareApp: "Partager cette app"
   },
   en: {
     title: 'Belgium Holiday Pay Calculator — Bedienden 92% & Arbeiders RJV (2026)',
@@ -894,7 +897,8 @@ const messages = {
     clearCorruptOnly: 'Clear storage only',
     resetInputsToo: 'Clear storage & reset fields',
     clearFailedNotice: 'Failed to clear browser storage.',
-    retryClear: 'Retry clear'
+    retryClear: 'Retry clear',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '比利時假期薪資 Vakantiegeld 試算 — 白領 92% 與藍領 RJV 15.38% (2026)',
@@ -983,7 +987,8 @@ const messages = {
     clearCorruptOnly: '僅清除儲存資料',
     resetInputsToo: '清除儲存並重設欄位',
     clearFailedNotice: '無法清除瀏覽器儲存空間。',
-    retryClear: '重試清除'
+    retryClear: '重試清除',
+    shareApp: "分享這個 App"
   }
 };
 
@@ -8390,6 +8395,20 @@ function mountCalculatorWorkbench(config) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
